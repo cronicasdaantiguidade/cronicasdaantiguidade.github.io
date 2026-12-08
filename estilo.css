@@ -243,3 +243,8 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 .creditos-biblia p b{display:block;margin-bottom:4px;font:400 1.08rem/1.3 var(--pena);color:var(--ink)}
 .creditos-biblia a{color:var(--terra)}
 @media (max-width:900px){.creditos-biblia{grid-template-columns:1fr}}
+
+/* Sem cursor piscando no texto (08/12/2026): quem liga a navegacao por cursor do Chrome (F7) via um cursor de Word.
+   O texto continua selecionavel e copiavel; campos de digitar mantem o cursor. */
+html{caret-color:transparent}
+input,textarea,select,[contenteditable]:not([contenteditable="false"]){caret-color:auto}
