@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cronicasdaantiguidade.github.io/sitemap.xml
