@@ -172,6 +172,8 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 .acoes-versos .acao-whats{background:var(--indigo);color:var(--sobre);border-color:var(--indigo)}
 .acoes-versos .acao-whats:hover{background:var(--terra);border-color:var(--terra);color:var(--sobre)}
 .acoes-versos .acao-limpar{background:transparent;color:var(--ink3)}
+.acoes-versos .acao-arte{background:var(--terra);color:#fff;border-color:var(--terra)}
+.acoes-versos .acao-arte:hover{filter:brightness(1.08);color:#fff}
 .creditos-biblia .nota-ortografia{color:var(--ink2)}
 @media (max-width:760px){.barra-leitor .vers,.barra-leitor .setas-topo{flex:1 1 40%}.acoes-versos{left:12px;right:12px;transform:none;max-width:none}}
 
