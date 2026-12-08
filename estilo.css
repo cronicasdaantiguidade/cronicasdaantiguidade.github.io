@@ -173,3 +173,23 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 .acoes-versos .acao-limpar{background:transparent;color:var(--ink3)}
 .creditos-biblia .nota-ortografia{color:var(--ink2)}
 @media (max-width:760px){.barra-leitor .vers,.barra-leitor .setas-topo{flex:1 1 40%}.acoes-versos{left:12px;right:12px;transform:none;max-width:none}}
+
+/* Lista de alterações de ortografia (08/12/2026) */
+.alteracoes{max-width:1500px;margin-inline:auto;width:100%}
+.alteracoes .filtros{position:static}
+.alteracoes .filtros input{width:14rem}
+.alteracoes .regra-f select{max-width:26rem}
+.resumo-alt{color:var(--ink2)}
+.tabela-alt{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.98rem}
+.tabela-alt th{font:700 .72rem/1 var(--texto);letter-spacing:.12em;text-transform:uppercase;color:var(--terra);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.tabela-alt td{padding:8px 14px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);vertical-align:top}
+.tabela-alt td:first-child{white-space:nowrap}
+.tabela-alt td a{color:var(--indigo);font-weight:600}
+.tabela-alt del{color:var(--terra);text-decoration:line-through;text-decoration-thickness:1px}
+.tabela-alt ins{color:var(--ink);text-decoration:none;font-weight:700;background:color-mix(in srgb,var(--indigo) 12%,transparent);border-radius:3px;padding:0 3px}
+.tabela-alt .troca{white-space:pre-wrap}
+.tabela-alt .regra{color:var(--ink3);font-weight:700;cursor:help}
+.btn-mais{justify-self:center;font:600 1rem/1.2 var(--texto);background:transparent;border:1px solid var(--line);color:var(--indigo);border-radius:6px;padding:10px 18px;cursor:pointer}
+.btn-mais:hover{border-color:var(--terra);color:var(--terra)}
+.creditos-biblia .nota-ortografia{color:var(--ink2)}
+@media (max-width:760px){.alteracoes .filtros input,.alteracoes .regra-f select{width:100%;max-width:none}.tabela-alt{font-size:.9rem}.tabela-alt th,.tabela-alt td{padding:7px 8px}}

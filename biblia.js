@@ -16,21 +16,21 @@
   var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
 
   var EXTRA = {
-    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", limpar: "Limpar", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada; nenhuma palavra foi trocada.", lista: "Lista de alterações" },
-    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", limpar: "Clear", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada; no word was changed.", lista: "List of changes" },
-    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", limpar: "Limpiar", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada; ninguna palabra fue cambiada.", lista: "Lista de cambios" }
+    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", limpar: "Limpar", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada (acentuação e erros de digitação). Nenhuma palavra foi trocada, tirada ou acrescentada.", lista: "Lista de alterações" },
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", limpar: "Clear", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada (accents and typing errors). No word was changed, removed or added.", lista: "List of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", limpar: "Limpiar", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", lista: "Lista de cambios" }
   };
   Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
-  // NOTA DE ORTOGRAFIA: deixe ligada:false até a revisão da fonte ficar pronta. Para ligar, mude para true e
-  // aponte "lista" para a página com a lista de alterações (relativa à raiz do site; o BASE é somado sozinho).
-  var NOTA_ORTOGRAFIA = { ligada: false, lista: "ortografia.html", linguas: ["pt", "en", "es"] };
+  // NOTA DE ORTOGRAFIA (ligada em 08/12/2026, revisão v1): aparece junto do crédito de cada versão que teve alteração
+  // (BLIVRE e RV1909; a KJV não teve) e leva à lista na página biblia-alteracoes.html do mesmo idioma.
+  var NOTA_ORTOGRAFIA = { ligada: true, lista: "biblia-alteracoes.html", sem_alteracao: ["KJV"] };
   var sel = {};   // versículos selecionados pelo clique: { 16: true, 17: true }
   var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
   var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function pegar(url) {
-    return fetch(url, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+    return fetch(url, { cache: "default" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function indice(l) { return indices[l] ? Promise.resolve(indices[l]) : pegar(BASE + "biblia/" + l + "/indice.json").then(function (d) { indices[l] = d; return d; }); }
   function livro(l, cod) {
@@ -197,13 +197,14 @@
     LINGUAS.forEach(function (l) {
       if (!indices[l]) return;
       var p = document.createElement("p"); var b = document.createElement("b"); b.textContent = indices[l].nome + " (" + indices[l].versao + ") · " + indices[l].licenca + ". ";
-      p.appendChild(b); p.appendChild(document.createTextNode(indices[l].credito)); box.appendChild(p);
+      p.appendChild(b); p.appendChild(document.createTextNode(indices[l].credito));
+      if (NOTA_ORTOGRAFIA.ligada && indices[l].ortografia && NOTA_ORTOGRAFIA.sem_alteracao.indexOf(indices[l].versao) < 0) {
+        var n = document.createElement("span"); n.className = "nota-ortografia"; n.textContent = " " + TXT[UI].nota + " ";
+        var a = document.createElement("a"); a.href = NOTA_ORTOGRAFIA.lista + "#" + indices[l].versao; a.textContent = TXT[UI].lista;
+        n.appendChild(a); n.appendChild(document.createTextNode(".")); p.appendChild(n);
+      }
+      box.appendChild(p);
     });
-    if (NOTA_ORTOGRAFIA.ligada) {
-      var n = document.createElement("p"); n.className = "nota-ortografia"; n.textContent = TXT[UI].nota + " ";
-      var a = document.createElement("a"); a.href = BASE + NOTA_ORTOGRAFIA.lista; a.textContent = TXT[UI].lista;
-      n.appendChild(a); box.appendChild(n);
-    }
   }
 
   // ---------- endereço ----------
