@@ -1,4 +1,4 @@
-/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.0 (08/12/2026)
+/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
    Dados: biblia/<pt|en|es>/indice.json e biblia/<lingua>/<COD>.json, carregados sob demanda.
    Endereço: biblia.html#pt/gen/1 (ou #pt/gen/1/16 para marcar o versículo; #pt+en/... para lado a lado). */
 (function () {
@@ -10,17 +10,21 @@
     en: { idioma: "Language", livro: "Book", irpara: "Go to", leitura: "Reading", ir: "Go", lado: "Side by side", ph: "John 3:16", cap: "Chapter", at: "Old Testament", nt: "New Testament", nao: "Reference not found. Try, for example, John 3:16 or Psalm 23.", erro: "Could not open this book right now. Check the connection and try again." },
     es: { idioma: "Idioma", livro: "Libro", irpara: "Ir a", leitura: "Lectura", ir: "Ir", lado: "Lado a lado", ph: "Jn 3.16", cap: "Capítulo", at: "Antiguo Testamento", nt: "Nuevo Testamento", nao: "No encontré esa referencia. Pruebe, por ejemplo, Jn 3.16 o Salmos 23.", erro: "No pude abrir este libro ahora. Revise la conexión e intente de nuevo." }
   };
+  var RAIZ = document.documentElement;
+  var BASE = RAIZ.getAttribute("data-base") || "";               // "../" nas páginas /en/ e /es/
+  var UI = LINGUAS.indexOf(RAIZ.getAttribute("data-lingua")) >= 0 ? RAIZ.getAttribute("data-lingua") : "pt"; // idioma da página
+  var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
   var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
-  var indices = {}, livros = {}, estado = { l: "pt", l2: null, cod: "GEN", c: 1, v: null };
+  var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
   var $ = function (id) { return document.getElementById(id); };
 
   function pegar(url) {
     return fetch(url, { cache: "force-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  function indice(l) { return indices[l] ? Promise.resolve(indices[l]) : pegar("biblia/" + l + "/indice.json").then(function (d) { indices[l] = d; return d; }); }
+  function indice(l) { return indices[l] ? Promise.resolve(indices[l]) : pegar(BASE + "biblia/" + l + "/indice.json").then(function (d) { indices[l] = d; return d; }); }
   function livro(l, cod) {
     var k = l + "/" + cod;
-    return livros[k] ? Promise.resolve(livros[k]) : pegar("biblia/" + k + ".json").then(function (d) { livros[k] = d; return d; });
+    return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json").then(function (d) { livros[k] = d; return d; });
   }
   function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function chave(s) { return semAcento(String(s)).toLowerCase().replace(/[\s.]/g, ""); }
@@ -66,7 +70,7 @@
   // ---------- desenho ----------
   function infoLivro(l, cod) { var ind = indices[l]; for (var i = 0; i < ind.livros.length; i++) if (ind.livros[i].cod === cod) return { b: ind.livros[i], i: i }; return null; }
   function encherLivros() {
-    var ind = indices[estado.l], sel = $("livro"), t = TXT[estado.l];
+    var ind = indices[estado.l], sel = $("livro"), t = TXT[UI];
     sel.textContent = "";
     [["AT", t.at], ["NT", t.nt]].forEach(function (g) {
       var og = document.createElement("optgroup"); og.label = g[1];
@@ -80,10 +84,9 @@
     sel.textContent = "";
     for (var c = 1; c <= b.caps; c++) { var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o); }
     sel.value = estado.c;
-    var t = TXT[estado.l];
+    var t = TXT[UI];
     Array.prototype.forEach.call(document.querySelectorAll("[data-rot]"), function (e) { e.textContent = t[e.getAttribute("data-rot")]; });
     $("ref").placeholder = t.ph;
-    document.documentElement.lang = estado.l === "pt" ? "pt-BR" : estado.l;
   }
   function textoVerso(l, n, t) {
     if (l === "es" && n === 1) { // capitular da edição de 1909: "EN el principio" → "En el principio"
@@ -111,7 +114,7 @@
       var info = infoLivro(l, cod);
       $("titulo").textContent = info.b.nome + " " + cap.c;
       $("versao-nome").textContent = indices[l].nome + (l2 ? " · " + indices[l2].nome : "");
-      document.title = info.b.nome + " " + cap.c + " · Bíblia · Crônicas da Antiguidade Sagrada";
+      document.title = info.b.nome + " " + cap.c + " · " + NOME_BIBLIA[UI] + " · Crônicas da Antiguidade Sagrada";
       alvo.textContent = "";
       alvo.className = "texto" + (l2 ? " duplo" : "");
       if (!l2) {
@@ -140,7 +143,7 @@
         var e = document.getElementById("v" + estado.v);
         if (e) { e.classList.add("marcado"); e.scrollIntoView({ block: "center" }); }
       }
-    }).catch(function () { alvo.textContent = ""; var p = document.createElement("p"); p.className = "aviso"; p.textContent = TXT[l].erro; alvo.appendChild(p); });
+    }).catch(function () { alvo.textContent = ""; var p = document.createElement("p"); p.className = "aviso"; p.textContent = TXT[UI].erro; alvo.appendChild(p); });
   }
   function vizinho(info, passo) {
     var ind = indices[estado.l], c = estado.c + passo, i = info.i;
@@ -158,7 +161,7 @@
   }
   function creditos() {
     var box = $("creditos"); box.textContent = "";
-    var h = document.createElement("h2"); h.textContent = estado.l === "en" ? "Sources" : (estado.l === "es" ? "Fuentes" : "De onde vem o texto"); box.appendChild(h);
+    var h = document.createElement("h2"); h.textContent = UI === "en" ? "Sources" : (UI === "es" ? "Fuentes" : "De onde vem o texto"); box.appendChild(h);
     LINGUAS.forEach(function (l) {
       if (!indices[l]) return;
       var p = document.createElement("p"); var b = document.createElement("b"); b.textContent = indices[l].nome + " (" + indices[l].versao + ") · " + indices[l].licenca + ". ";
@@ -169,7 +172,7 @@
   // ---------- endereço ----------
   function hash() {
     var h = (location.hash || "").replace(/^#/, "").split("/");
-    var ls = (h[0] || "pt").split("+"), l = LINGUAS.indexOf(ls[0]) >= 0 ? ls[0] : "pt", l2 = LINGUAS.indexOf(ls[1]) >= 0 && ls[1] !== l ? ls[1] : null;
+    var ls = (h[0] || UI).split("+"), l = LINGUAS.indexOf(ls[0]) >= 0 ? ls[0] : UI, l2 = LINGUAS.indexOf(ls[1]) >= 0 && ls[1] !== l ? ls[1] : null;
     return { l: l, l2: l2, livro: h[1] ? decodeURIComponent(h[1]) : "gen", c: +h[2] || 1, v: +h[3] || null };
   }
   function escreverHash() {
@@ -217,7 +220,7 @@
       Promise.all(LINGUAS.map(indice)).then(function () {
         var r = lerReferencia($("ref").value);
         var box = $("ref");
-        if (!r) { box.setCustomValidity(TXT[estado.l].nao); box.reportValidity(); return; }
+        if (!r) { box.setCustomValidity(TXT[UI].nao); box.reportValidity(); return; }
         box.setCustomValidity(""); ir(r.cod, r.c, r.v);
       });
     });

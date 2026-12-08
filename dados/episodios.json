@@ -1,0 +1,106 @@
+{
+ "gerado_em": "2026-12-08 00:09",
+ "itens": [
+  {
+   "short": false,
+   "video": "B_Ior_kJ92c",
+   "url": "https://www.youtube.com/watch?v=B_Ior_kJ92c",
+   "duracao_s": 642,
+   "titulo": {
+    "pt": "Os sete dias da criação do mundo | Gênesis 1",
+    "en": "The Seven Days of Creation | Genesis 1",
+    "es": "Los siete días de la creación | Génesis 1"
+   },
+   "audio": [
+    "PT",
+    "EN"
+   ],
+   "par": null,
+   "capa": "https://i.ytimg.com/vi/B_Ior_kJ92c/hqdefault.jpg"
+  },
+  {
+   "short": true,
+   "video": "1r_gR_cndh8",
+   "url": "https://www.youtube.com/shorts/1r_gR_cndh8",
+   "duracao_s": 31,
+   "titulo": {
+    "pt": "O que Deus diz no sexto dia? | Gênesis 1",
+    "en": "What does God say on the sixth day? | Genesis 1",
+    "es": "¿Qué dice Dios en el sexto día? | Génesis 1"
+   },
+   "audio": [
+    "EN"
+   ],
+   "par": "SH01",
+   "capa": "https://i.ytimg.com/vi/1r_gR_cndh8/hqdefault.jpg"
+  },
+  {
+   "short": true,
+   "video": "H2XtUsJ3gE0",
+   "url": "https://www.youtube.com/shorts/H2XtUsJ3gE0",
+   "duracao_s": 31,
+   "titulo": {
+    "pt": "O que Deus diz no sexto dia? | Gênesis 1",
+    "en": "What does God say on the sixth day? | Genesis 1",
+    "es": "¿Qué dice Dios en el sexto día? | Génesis 1"
+   },
+   "audio": [
+    "PT"
+   ],
+   "par": "SH01",
+   "capa": "https://i.ytimg.com/vi/H2XtUsJ3gE0/hqdefault.jpg"
+  },
+  {
+   "short": true,
+   "video": "2QnyaslWanw",
+   "url": "https://www.youtube.com/shorts/2QnyaslWanw",
+   "duracao_s": 51,
+   "titulo": {
+    "pt": "Haja luz: o primeiro dia da criação | Gênesis 1",
+    "en": "Let there be light: the first day of creation | Genesis 1",
+    "es": "Sea la luz: el primer día de la creación | Génesis 1"
+   },
+   "audio": [
+    "PT"
+   ],
+   "par": null,
+   "capa": "https://i.ytimg.com/vi/2QnyaslWanw/hqdefault.jpg"
+  },
+  {
+   "short": false,
+   "video": "ZVAYM8r20a8",
+   "url": "https://www.youtube.com/watch?v=ZVAYM8r20a8",
+   "duracao_s": 268,
+   "titulo": {
+    "pt": "A travessia do mar Vermelho: entre muralhas de água | Êxodo 14",
+    "en": "Crossing the Red Sea: Between Walls of Water | Exodus 14",
+    "es": "El cruce del mar Rojo: entre murallas de agua | Éxodo 14"
+   },
+   "audio": [
+    "PT"
+   ],
+   "par": null,
+   "capa": "https://i.ytimg.com/vi/ZVAYM8r20a8/hqdefault.jpg"
+  }
+ ],
+ "por_lingua": {
+  "pt": [
+   "B_Ior_kJ92c",
+   "H2XtUsJ3gE0",
+   "2QnyaslWanw",
+   "ZVAYM8r20a8"
+  ],
+  "en": [
+   "B_Ior_kJ92c",
+   "1r_gR_cndh8",
+   "2QnyaslWanw",
+   "ZVAYM8r20a8"
+  ],
+  "es": [
+   "B_Ior_kJ92c",
+   "H2XtUsJ3gE0",
+   "2QnyaslWanw",
+   "ZVAYM8r20a8"
+  ]
+ }
+}
