@@ -57,3 +57,9 @@ body.inicio .card h2{font-size:clamp(1.2rem,2.4vh,1.55rem);margin-top:2px}
 body.inicio .card p{font-size:clamp(.88rem,1.75vh,.98rem);line-height:1.45;color:var(--ink2)}
 body.inicio footer{margin-top:clamp(8px,1.4vh,14px);padding-top:clamp(6px,1vh,12px);font-size:.82rem}
 }
+
+.sobre{max-width:62rem}
+.simbolo-bloco{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.simbolo-bloco .simbolo-grande{width:clamp(120px,16vw,200px);height:auto}
+.simbolo-bloco div{display:grid;gap:12px}
+@media (max-width:640px){.simbolo-bloco{grid-template-columns:1fr}}
