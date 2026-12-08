@@ -1,4 +1,4 @@
-/* Arte do versículo · Crônicas da Antiguidade Sagrada · v1.0 (08/12/2026)
+/* Arte do versículo · Crônicas da Antiguidade Sagrada · v1.1 (08/12/2026: texto em PT, EN ou ES sobre as mesmas imagens)
    Só carrega no clique em "Criar arte" (biblia.js). Monta 3 artes 1080x1350 no próprio aparelho, sem servidor:
    imagem nossa (arte/indice.json + arte/img/*.webp) + o texto em IM Fell English + a paleta do canal.
    Imagem própria do versículo quando existe; senão, paisagem neutra (nunca pessoa fora do seu versículo). */
@@ -7,9 +7,9 @@
   var W = 1080, H = 1350;
   var COR = { papel: "#f5eee1", tinta: "#2a2018", tinta2: "#5c4d3f", terra: "#9e4426", linha: "#d8c9b0", creme: "#f3ead9" };
   var TXT = {
-    pt: { titulo: "Arte do versículo", baixar: "Baixar", compart: "Compartilhar", outras: "Outras imagens", fechar: "Fechar", carregando: "Preparando as artes…", longo: "Texto longo demais para uma arte. Selecione menos versículos.", erro: "Não consegui montar as artes agora. Tente de novo.", estilos: ["Pergaminho", "Cinema", "Moldura"] },
-    en: { titulo: "Verse art", baixar: "Download", compart: "Share", outras: "Other images", fechar: "Close", carregando: "Preparing the art…", longo: "Text too long for one image. Select fewer verses.", erro: "Could not build the art right now. Try again.", estilos: ["Parchment", "Cinema", "Frame"] },
-    es: { titulo: "Arte del versículo", baixar: "Descargar", compart: "Compartir", outras: "Otras imágenes", fechar: "Cerrar", carregando: "Preparando las artes…", longo: "Texto demasiado largo para una imagen. Seleccione menos versículos.", erro: "No pude preparar las artes ahora. Intente de nuevo.", estilos: ["Pergamino", "Cine", "Marco"] }
+    pt: { titulo: "Arte do versículo", baixar: "Baixar", compart: "Compartilhar", outras: "Outras imagens", fechar: "Fechar", idioma: "Texto em", carregando: "Preparando as artes…", longo: "Texto longo demais para uma arte. Selecione menos versículos.", erro: "Não consegui montar as artes agora. Tente de novo.", estilos: ["Pergaminho", "Cinema", "Moldura"] },
+    en: { titulo: "Verse art", baixar: "Download", compart: "Share", outras: "Other images", fechar: "Close", idioma: "Text in", carregando: "Preparing the art…", longo: "Text too long for one image. Select fewer verses.", erro: "Could not build the art right now. Try again.", estilos: ["Parchment", "Cinema", "Frame"] },
+    es: { titulo: "Arte del versículo", baixar: "Descargar", compart: "Compartir", outras: "Otras imágenes", fechar: "Cerrar", idioma: "Texto en", carregando: "Preparando las artes…", longo: "Texto demasiado largo para una imagen. Seleccione menos versículos.", erro: "No pude preparar las artes ahora. Intente de nuevo.", estilos: ["Pergamino", "Cine", "Marco"] }
   };
   var BASE = document.documentElement.getAttribute("data-base") || "";
   var indice = null, dlg = null, atual = null, usadas = {};
@@ -109,20 +109,27 @@
       ".arte-grade figcaption{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.arte-grade figcaption b{font-family:var(--pena-sc);font-weight:400;margin-right:auto}" +
       ".arte-dlg button{font:600 .95rem var(--texto);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}" +
       ".arte-dlg button.forte{background:var(--terra);border-color:var(--terra);color:#fff}.arte-topo{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}" +
+      ".arte-idiomas{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.arte-idiomas span{font:600 .9rem var(--texto);color:var(--ink2);margin-right:2px}" +
+      ".arte-dlg .arte-idiomas button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}" +
       ".arte-aviso{color:var(--ink2);padding:24px 0}@media (max-width:820px){.arte-grade{grid-template-columns:1fr}.arte-grade canvas{max-width:420px;margin:0 auto}}";
     document.head.appendChild(s);
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
-  function nomeArquivo(x, i) { return ("cronicas-" + x.cod + "-" + x.c + "-" + x.nums[0] + (x.nums.length > 1 ? "-" + x.nums[x.nums.length - 1] : "") + "-" + (i + 1) + ".jpg").toLowerCase(); }
+  function nomeArquivo(x, i) { return ("cronicas-" + x.cod + "-" + x.c + "-" + x.nums[0] + (x.nums.length > 1 ? "-" + x.nums[x.nums.length - 1] : "") + "-" + (x.l || "pt") + "-" + (i + 1) + ".jpg").toLowerCase(); }
 
-  function montar() {
+  var IDIOMAS = [["pt", "Português"], ["en", "English"], ["es", "Español"]];
+  function montar(novas) {               // novas = sortear outras imagens; sem isso, refaz o texto sobre as mesmas
     var x = atual, t = TXT[x.ui] || TXT.pt, grade = dlg.querySelector(".arte-grade");
     grade.textContent = ""; grade.appendChild(el("p", "arte-aviso", t.carregando));
+    dlg.querySelector(".arte-ref").textContent = x.ref + " · " + x.versao;
+    [].forEach.call(dlg.querySelectorAll(".arte-idiomas button"), function (b) { b.setAttribute("aria-pressed", b.value === x.l ? "true" : "false"); });
     var fontes = ["48px \"IM Fell English\"", "30px \"IM Fell English SC\"", "20px \"Source Sans 3\""].map(function (f) { return document.fonts ? document.fonts.load(f) : Promise.resolve(); });
     return Promise.all([pegarIndice()].concat(fontes)).then(function () {
+      if (!novas && x.imgs) return x.imgs;
       var esc = escolher(x);
       return Promise.all(esc.map(function (m) { return carregar(BASE + "arte/img/" + m.f); }));
     }).then(function (imgs) {
+      x.imgs = imgs;
       grade.textContent = "";
       var feitas = 0;
       imgs.forEach(function (img, i) {
@@ -159,17 +166,27 @@
       dlg = el("dialog", "arte-dlg"); dlg.setAttribute("aria-labelledby", "arte-titulo");
       var h = el("h2", null, t.titulo); h.id = "arte-titulo"; dlg.appendChild(h);
       dlg.appendChild(el("p", "arte-ref"));
+      var ids = el("div", "arte-idiomas"); ids.setAttribute("role", "group"); ids.setAttribute("aria-label", t.idioma);
+      ids.appendChild(el("span", null, t.idioma));
+      IDIOMAS.forEach(function (p) {
+        var b = el("button", null, p[1]); b.type = "button"; b.value = p[0]; b.setAttribute("lang", p[0]);
+        b.onclick = function () {
+          if (atual.l === p[0] || !atual.trechoEm) return;
+          atual.trechoEm(p[0]).then(function (r) { atual.l = r.l; atual.corpo = r.corpo; atual.ref = r.ref; atual.versao = r.versao; montar(false); });
+        };
+        ids.appendChild(b);
+      });
+      dlg.appendChild(ids);
       dlg.appendChild(el("div", "arte-grade"));
       var topo = el("div", "arte-topo"), outras = el("button", null, t.outras), fechar = el("button", null, t.fechar);
-      outras.onclick = montar; fechar.onclick = function () { dlg.close(); };
+      outras.onclick = function () { montar(true); }; fechar.onclick = function () { dlg.close(); };
       topo.appendChild(outras); topo.appendChild(fechar); dlg.appendChild(topo);
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
       document.body.appendChild(dlg);
     }
-    dlg.querySelector(".arte-ref").textContent = x.ref + " · " + x.versao;
     usadas = {};
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
-    montar();
+    montar(true);
   }
   window.CronicasArte = { abrir: abrir };
 })();

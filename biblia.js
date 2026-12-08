@@ -30,6 +30,15 @@
   var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
   var $ = function (id) { return document.getElementById(id); };
 
+  // BÍBLIA FALADA (08/12/2026): estrutura pronta e OCULTA até o primeiro capítulo completo na voz do Cronista.
+  // Para ligar: true aqui e o capítulo no audio/indice.json. Desligada, o audio.js nem é baixado (performance).
+  // Teste local só em 127.0.0.1 com ?audio=teste.
+  var AUDIO_LIGADO = false || (location.hostname === "127.0.0.1" && /[?&]audio=teste/.test(location.search));
+  function audio(o) {
+    if (window.CronicasAudio) return window.CronicasAudio.preparar(o);
+    var s = document.createElement("script"); s.src = BASE + "audio.js"; s.onload = function () { window.CronicasAudio.preparar(o); }; document.head.appendChild(s);
+  }
+  window.CronicasBiblia = { selecionados: function () { return numeros(); } };
   function pegar(url) {
     return fetch(url, { cache: "default" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
@@ -177,6 +186,7 @@
       cap.v.forEach(function (par) { var o = document.createElement("option"); o.value = par[0]; o.textContent = par[0]; sv.appendChild(o); });
       sv.value = marc.length === 1 ? String(marc[0]) : "";
       sel = {}; barra();
+      if (AUDIO_LIGADO) audio({ l: l, cod: cod, c: cap.c, n: cap.v[cap.v.length - 1][0], ui: UI });
     }).catch(function () { alvo.textContent = ""; var p = document.createElement("p"); p.className = "aviso"; p.textContent = TXT[UI].erro; alvo.appendChild(p); });
   }
   function vizinho(info, passo) {
@@ -244,7 +254,19 @@
     var url = location.origin + location.pathname + "#" + estado.l + "/" + estado.cod.toLowerCase() + "/" + estado.c + "/" + faixas(nums).replace(/ /g, "");
     var corpoArte = nums.length > 1 ? nums.map(function (n) { return textoVerso(estado.l, n, mapa[n] || ""); }).join(" ") : corpo;
     return { ref: ref, texto: "“" + corpo + "” — " + ref + " (" + indices[estado.l].nome + ")", url: url,
-      corpo: "“" + corpoArte + "”", cod: estado.cod, c: estado.c, nums: nums, ui: UI, versao: indices[estado.l].nome + " (" + indices[estado.l].versao + ")" };
+      corpo: "“" + corpoArte + "”", cod: estado.cod, c: estado.c, nums: nums, ui: UI, l: estado.l, versao: indices[estado.l].nome + " (" + indices[estado.l].versao + ")",
+      trechoEm: trechoEm(estado.cod, estado.c, nums) };
+  }
+  // os mesmos versículos em outra Bíblia (a arte troca o idioma do texto sem trocar as imagens)
+  function trechoEm(cod, c, nums) {
+    return function (l) {
+      return indice(l).then(function () { return livro(l, cod, c); }).then(function (d) {
+        var cap = capDe(d, c), mapa = {}; cap.v.forEach(function (par) { mapa[par[0]] = par[1]; });
+        return { l: l, corpo: "“" + nums.map(function (n) { return textoVerso(l, n, mapa[n] || ""); }).join(" ") + "”",
+          ref: infoLivro(l, cod).b.nome + " " + c + (l === "en" ? ":" : ".") + faixas(nums),
+          versao: indices[l].nome + " (" + indices[l].versao + ")" };
+      });
+    };
   }
   function barra() {
     var b = $("acoes-versos"); if (!b) return;
