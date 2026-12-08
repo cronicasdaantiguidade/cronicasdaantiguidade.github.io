@@ -224,3 +224,14 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (min-width:1100px) and (max-height:640px){.sobre-lado{position:static}}
 @media (max-width:1099px){.sobre-lado{max-width:52rem;grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.comece ul{grid-template-columns:1fr}}
+/* Performance (08/12/2026): a Bíblia guarda o lugar do texto antes de ele chegar */
+.texto{min-height:70vh}
+#versao-nome{min-height:1em}
+.creditos-biblia:empty{min-height:6rem}
+/* De onde vem o texto (08/12/2026): mesma largura do quadro da Bíblia, uma coluna por versão */
+.creditos-biblia{max-width:none;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(16px,2.2vw,32px);row-gap:12px;align-items:start;padding-inline:4px}
+.creditos-biblia h2{grid-column:1/-1;margin:0}
+.creditos-biblia p{margin:0;padding-top:12px;border-top:2px solid var(--line);font-size:.88rem;line-height:1.55}
+.creditos-biblia p b{display:block;margin-bottom:4px;font:400 1.08rem/1.3 var(--pena);color:var(--ink)}
+.creditos-biblia a{color:var(--terra)}
+@media (max-width:900px){.creditos-biblia{grid-template-columns:1fr}}
