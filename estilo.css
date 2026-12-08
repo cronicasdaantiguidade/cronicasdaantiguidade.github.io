@@ -57,3 +57,46 @@ body.inicio .card h2{font-size:clamp(1.2rem,2.4vh,1.55rem);margin-top:2px}
 body.inicio .card p{font-size:clamp(.88rem,1.75vh,.98rem);line-height:1.45;color:var(--ink2)}
 body.inicio footer{margin-top:clamp(8px,1.4vh,14px);padding-top:clamp(6px,1vh,12px);font-size:.82rem}
 }
+
+/* Leitor da Bíblia (08/12/2026): largura de leitura confortável, claro e escuro, letra ajustável */
+.leitor{display:grid;gap:22px;padding-block:22px 8px;max-width:1500px;margin-inline:auto}
+.barra-leitor{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:end;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 6px 18px -14px rgba(0,0,0,.45)}
+.barra-leitor .campo{display:grid;gap:4px;min-width:0}
+.barra-leitor .campo>span{font:700 .7rem/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
+.barra-leitor select,.barra-leitor input,.barra-leitor button{font:600 .98rem/1.2 var(--texto);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px}
+.barra-leitor select:focus-visible,.barra-leitor input:focus-visible,.barra-leitor button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+.barra-leitor .livro select{min-width:13rem}
+.barra-leitor .busca{grid-template-columns:auto auto;column-gap:6px}
+.barra-leitor .busca>span{grid-column:1/-1}
+.barra-leitor .busca input{width:9.5rem}
+.barra-leitor button{cursor:pointer}
+.barra-leitor button:hover{border-color:var(--terra);color:var(--terra)}
+.barra-leitor button[aria-pressed="true"]{background:var(--indigo);color:var(--sobre);border-color:var(--indigo)}
+.barra-leitor .opcoes{margin-left:auto}
+.barra-leitor .botoes{display:flex;gap:6px;flex-wrap:wrap}
+.capitulo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,44px) clamp(16px,4vw,64px)}
+.cap-top{display:grid;gap:6px;margin-bottom:18px;text-align:center}
+.cap-top h1{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.texto{max-width:46rem;margin-inline:auto;font-size:var(--letra-biblia,1.15rem);line-height:1.85;color:var(--ink)}
+.texto p{text-align:left;hyphens:auto}
+.texto .verso sup{font:700 .62em/1 var(--texto);color:var(--terra);margin-right:.15em;vertical-align:.45em}
+.texto .verso.marcado{background:color-mix(in srgb,var(--terra) 16%,transparent);border-radius:4px;box-shadow:0 0 0 3px color-mix(in srgb,var(--terra) 16%,transparent)}
+.texto.duplo{max-width:none;display:grid;gap:10px}
+.texto .linha{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);padding-block:4px;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.texto .cab-duplo{border-bottom:1px solid var(--line);padding-bottom:8px}
+.texto .carregando,.texto .aviso{color:var(--ink3);text-align:center}
+.passos-cap{display:flex;justify-content:space-between;gap:12px;margin-top:28px;max-width:46rem;margin-inline:auto}
+.passos-cap button{font:600 1rem/1.2 var(--texto);background:transparent;border:1px solid var(--line);color:var(--indigo);border-radius:6px;padding:10px 14px;cursor:pointer}
+.passos-cap button:hover{border-color:var(--terra);color:var(--terra)}
+.passos-cap #prox{margin-left:auto}
+.creditos-biblia{display:grid;gap:8px;font-size:.85rem;line-height:1.5;color:var(--ink3);max-width:62rem}
+.creditos-biblia h2{font-size:1.3rem;color:var(--ink2)}
+@media (max-width:760px){
+.barra-leitor{position:static;padding:10px 12px}
+.barra-leitor .campo{flex:1 1 40%}
+.barra-leitor .livro select,.barra-leitor select{width:100%;min-width:0}
+.barra-leitor .busca input{width:100%}
+.barra-leitor .opcoes{margin-left:0;flex-basis:100%}
+.texto .linha{grid-template-columns:1fr;gap:4px}
+.cap-top{text-align:left}
+}
