@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08 00:09",
+ "gerado_em": "2026-12-08 00:18",
  "itens": [
   {
    "short": false,
@@ -15,7 +15,6 @@
     "PT",
     "EN"
    ],
-   "par": null,
    "capa": "https://i.ytimg.com/vi/B_Ior_kJ92c/hqdefault.jpg"
   },
   {
@@ -31,7 +30,6 @@
    "audio": [
     "EN"
    ],
-   "par": "SH01",
    "capa": "https://i.ytimg.com/vi/1r_gR_cndh8/hqdefault.jpg"
   },
   {
@@ -47,7 +45,6 @@
    "audio": [
     "PT"
    ],
-   "par": "SH01",
    "capa": "https://i.ytimg.com/vi/H2XtUsJ3gE0/hqdefault.jpg"
   },
   {
@@ -63,7 +60,6 @@
    "audio": [
     "PT"
    ],
-   "par": null,
    "capa": "https://i.ytimg.com/vi/2QnyaslWanw/hqdefault.jpg"
   },
   {
@@ -79,7 +75,6 @@
    "audio": [
     "PT"
    ],
-   "par": null,
    "capa": "https://i.ytimg.com/vi/ZVAYM8r20a8/hqdefault.jpg"
   }
  ],
