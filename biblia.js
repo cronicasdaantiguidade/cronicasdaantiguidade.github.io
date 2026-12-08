@@ -14,6 +14,17 @@
   var BASE = RAIZ.getAttribute("data-base") || "";               // "../" nas páginas /en/ e /es/
   var UI = LINGUAS.indexOf(RAIZ.getAttribute("data-lingua")) >= 0 ? RAIZ.getAttribute("data-lingua") : "pt"; // idioma da página
   var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
+
+  var EXTRA = {
+    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", limpar: "Limpar", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada; nenhuma palavra foi trocada.", lista: "Lista de alterações" },
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", limpar: "Clear", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada; no word was changed.", lista: "List of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", limpar: "Limpiar", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada; ninguna palabra fue cambiada.", lista: "Lista de cambios" }
+  };
+  Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
+  // NOTA DE ORTOGRAFIA: deixe ligada:false até a revisão da fonte ficar pronta. Para ligar, mude para true e
+  // aponte "lista" para a página com a lista de alterações (relativa à raiz do site; o BASE é somado sozinho).
+  var NOTA_ORTOGRAFIA = { ligada: false, lista: "ortografia.html", linguas: ["pt", "en", "es"] };
+  var sel = {};   // versículos selecionados pelo clique: { 16: true, 17: true }
   var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
   var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
   var $ = function (id) { return document.getElementById(id); };
@@ -27,6 +38,20 @@
     return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json").then(function (d) { livros[k] = d; return d; });
   }
   function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function versos(spec) {          // "16-18,20" → [16,17,18,20]
+    var r = [];
+    String(spec || "").split(",").forEach(function (p) {
+      var m = p.split("-"), a = +m[0], b = +(m[1] || m[0]);
+      if (a > 0 && b >= a && b - a < 200) for (var i = a; i <= b; i++) r.push(i);
+    });
+    return r;
+  }
+  function faixas(nums) {          // [16,17,18,20] → "16-18, 20"
+    nums = nums.slice().sort(function (a, b) { return a - b; });
+    var out = [], i = 0;
+    while (i < nums.length) { var j = i; while (j + 1 < nums.length && nums[j + 1] === nums[j] + 1) j++; out.push(i === j ? "" + nums[i] : nums[i] + "-" + nums[j]); i = j + 1; }
+    return out.join(", ");
+  }
   function chave(s) { return semAcento(String(s)).toLowerCase().replace(/[\s.]/g, ""); }
 
   // ---------- busca por referência ----------
@@ -139,10 +164,16 @@
       var lb = $("ladoalado"); lb.setAttribute("aria-pressed", l2 ? "true" : "false"); $("lingua2").hidden = !l2; if (l2) $("lingua2").value = l2;
       setas(info); creditos();
       alvo.removeAttribute("aria-busy");
-      if (estado.v) {
-        var e = document.getElementById("v" + estado.v);
-        if (e) { e.classList.add("marcado"); e.scrollIntoView({ block: "center" }); }
-      }
+      var marc = versos(estado.v);
+      marc.forEach(function (n, i) {
+        var e = document.getElementById("v" + n);
+        if (e) { e.classList.add("marcado"); if (i === 0) e.scrollIntoView({ block: "center" }); }
+      });
+      var sv = $("vers"); sv.textContent = "";
+      var o0 = document.createElement("option"); o0.value = ""; o0.textContent = "—"; sv.appendChild(o0);
+      cap.v.forEach(function (par) { var o = document.createElement("option"); o.value = par[0]; o.textContent = par[0]; sv.appendChild(o); });
+      sv.value = marc.length === 1 ? String(marc[0]) : "";
+      sel = {}; barra();
     }).catch(function () { alvo.textContent = ""; var p = document.createElement("p"); p.className = "aviso"; p.textContent = TXT[UI].erro; alvo.appendChild(p); });
   }
   function vizinho(info, passo) {
@@ -153,10 +184,11 @@
   }
   function setas(info) {
     [["ant", -1], ["prox", 1]].forEach(function (p) {
-      var b = $(p[0]), z = vizinho(info, p[1]);
-      b.hidden = !z; if (!z) return;
+      var b = $(p[0]), b2 = $(p[0] + "2"), z = vizinho(info, p[1]);
+      b.hidden = !z; b2.disabled = !z; if (!z) return;
       b.querySelector("span").textContent = z.nome + " " + z.c;
-      b.onclick = function () { ir(z.cod, z.c, null); window.scrollTo({ top: 0 }); };
+      b2.title = b2.getAttribute("aria-label") + ": " + z.nome + " " + z.c;
+      b.onclick = b2.onclick = function () { ir(z.cod, z.c, null); window.scrollTo({ top: 0 }); };
     });
   }
   function creditos() {
@@ -167,13 +199,18 @@
       var p = document.createElement("p"); var b = document.createElement("b"); b.textContent = indices[l].nome + " (" + indices[l].versao + ") · " + indices[l].licenca + ". ";
       p.appendChild(b); p.appendChild(document.createTextNode(indices[l].credito)); box.appendChild(p);
     });
+    if (NOTA_ORTOGRAFIA.ligada) {
+      var n = document.createElement("p"); n.className = "nota-ortografia"; n.textContent = TXT[UI].nota + " ";
+      var a = document.createElement("a"); a.href = BASE + NOTA_ORTOGRAFIA.lista; a.textContent = TXT[UI].lista;
+      n.appendChild(a); box.appendChild(n);
+    }
   }
 
   // ---------- endereço ----------
   function hash() {
     var h = (location.hash || "").replace(/^#/, "").split("/");
     var ls = (h[0] || UI).split("+"), l = LINGUAS.indexOf(ls[0]) >= 0 ? ls[0] : UI, l2 = LINGUAS.indexOf(ls[1]) >= 0 && ls[1] !== l ? ls[1] : null;
-    return { l: l, l2: l2, livro: h[1] ? decodeURIComponent(h[1]) : "gen", c: +h[2] || 1, v: +h[3] || null };
+    return { l: l, l2: l2, livro: h[1] ? decodeURIComponent(h[1]) : "gen", c: +h[2] || 1, v: h[3] ? faixas(versos(decodeURIComponent(h[3]))).replace(/ /g, "") || null : null };
   }
   function escreverHash() {
     var h = "#" + estado.l + (estado.l2 ? "+" + estado.l2 : "") + "/" + estado.cod.toLowerCase() + "/" + estado.c + (estado.v ? "/" + estado.v : "");
@@ -188,6 +225,48 @@
     });
   }
 
+  // ---------- seleção de versículos e compartilhar ----------
+  function numeros() { return Object.keys(sel).map(Number).sort(function (a, b) { return a - b; }); }
+  function alternar(n) {
+    if (sel[n]) delete sel[n]; else sel[n] = true;
+    ["v" + n, "v2-" + n].forEach(function (id) { var e = document.getElementById(id); if (e) e.classList.toggle("sel", !!sel[n]); });
+    barra();
+  }
+  function trecho() {
+    var nums = numeros(), d = livros[estado.l + "/" + estado.cod], cap = capDe(d, estado.c), mapa = {};
+    cap.v.forEach(function (par) { mapa[par[0]] = par[1]; });
+    var corpo = nums.map(function (n) { return (nums.length > 1 ? n + " " : "") + textoVerso(estado.l, n, mapa[n] || ""); }).join(" ");
+    var ref = infoLivro(estado.l, estado.cod).b.nome + " " + estado.c + (estado.l === "en" ? ":" : ".") + faixas(nums);
+    var url = location.origin + location.pathname + "#" + estado.l + "/" + estado.cod.toLowerCase() + "/" + estado.c + "/" + faixas(nums).replace(/ /g, "");
+    return { ref: ref, texto: "“" + corpo + "” — " + ref + " (" + indices[estado.l].nome + ")", url: url };
+  }
+  function barra() {
+    var b = $("acoes-versos"); if (!b) return;
+    var n = numeros().length, t = TXT[UI];
+    b.hidden = !n;
+    if (n) b.querySelector(".conta").textContent = n === 1 ? t.sel1 : t.seln.replace("{n}", n);
+  }
+  function montarBarra() {
+    var t = TXT[UI], b = document.createElement("div");
+    b.id = "acoes-versos"; b.className = "acoes-versos"; b.hidden = true; b.setAttribute("role", "toolbar"); b.setAttribute("aria-label", t.acoes);
+    var c = document.createElement("span"); c.className = "conta"; c.setAttribute("aria-live", "polite"); b.appendChild(c);
+    var botoes = [
+      ["whats", function (x) { window.open("https://wa.me/?text=" + encodeURIComponent(x.texto + "\n" + x.url), "_blank", "noopener"); }],
+      ["email", function (x) { location.href = "mailto:?subject=" + encodeURIComponent(x.ref) + "&body=" + encodeURIComponent(x.texto + "\n\n" + x.url); }],
+      ["copiar", function (x, el) {
+        var txt = x.texto + "\n" + x.url, ok = function () { el.textContent = t.copiado; setTimeout(function () { el.textContent = t.copiar; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); }]
+    ];
+    if (navigator.share) botoes.push(["compart", function (x) { navigator.share({ title: x.ref, text: x.texto, url: x.url }).catch(function () {}); }]);
+    botoes.push(["limpar", function () { numeros().forEach(alternar); }]);
+    botoes.forEach(function (p) {
+      var e = document.createElement("button"); e.type = "button"; e.textContent = t[p[0]]; e.className = "acao-" + p[0];
+      e.addEventListener("click", function () { p[1](numeros().length ? trecho() : null, e); });
+      b.appendChild(e);
+    });
+    document.body.appendChild(b);
+  }
+
   // ---------- tamanho da letra ----------
   var TAM = "cronicas-biblia-letra";
   function letra(delta) {
@@ -198,7 +277,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    letra(0);
+    letra(0); montarBarra();
+    $("texto").addEventListener("click", function (ev) {
+      if (window.getSelection && String(window.getSelection()).length > 1) return; // quem arrasta para copiar não marca
+      var v = ev.target.closest(".verso"); if (!v) return;
+      alternar(+v.querySelector("sup").textContent);
+    });
+    $("vers").addEventListener("change", function (e) { ir(estado.cod, estado.c, e.target.value || null); });
     $("lingua").addEventListener("change", function (e) {
       estado.l = e.target.value; if (estado.l2 === estado.l) estado.l2 = LINGUAS.filter(function (x) { return x !== estado.l; })[0];
       Promise.all([indice(estado.l)]).then(function () { ir(estado.cod, estado.c, null); });
