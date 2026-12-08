@@ -1,5 +1,6 @@
 /* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
-   Dados: biblia/<pt|en|es>/indice.json e biblia/<lingua>/<COD>.json, carregados sob demanda.
+   Dados: biblia/<pt|en|es>/indice.json e biblia/<lingua>/<COD>/<cap>.json (um arquivo por capítulo, 08/12/2026), carregados sob demanda.
+   O livro inteiro segue em biblia/<lingua>/<COD>.json (fonte dos capítulos; o leitor não baixa).
    Endereço: biblia.html#pt/gen/1 (ou #pt/gen/1/16 para marcar o versículo; #pt+en/... para lado a lado). */
 (function () {
   "use strict";
@@ -33,10 +34,11 @@
     return fetch(url, { cache: "default" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function indice(l) { return indices[l] ? Promise.resolve(indices[l]) : pegar(BASE + "biblia/" + l + "/indice.json").then(function (d) { indices[l] = d; return d; }); }
-  function livro(l, cod) {
-    var k = l + "/" + cod;
-    return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json").then(function (d) { livros[k] = d; return d; });
+  function livro(l, cod, c) {     // um capítulo; devolve no formato do livro ({capitulos:[...]}) para o resto do leitor
+    var k = l + "/" + cod + "/" + c;
+    return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json").then(function (d) { livros[k] = { cod: d.cod, capitulos: [{ c: d.c, v: d.v }] }; return livros[k]; });
   }
+  function capValido(l, cod, c) { var inf = infoLivro(l, cod); c = parseInt(c, 10) || 1; return inf ? Math.min(Math.max(1, c), inf.b.caps) : c; }
   function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function versos(spec) {          // "16-18,20" → [16,17,18,20]
     var r = [];
@@ -132,7 +134,8 @@
   }
   function desenhar() {
     var l = estado.l, l2 = estado.l2, cod = estado.cod, c = estado.c, alvo = $("texto");
-    var pedidos = [livro(l, cod)]; if (l2) pedidos.push(Promise.all([indice(l2), livro(l2, cod)]));
+    var pedidos = [indice(l).then(function () { c = capValido(l, cod, c); return livro(l, cod, c); })];
+    if (l2) pedidos.push(pedidos[0].then(function () { return Promise.all([indice(l2), livro(l2, cod, c)]); }));
     alvo.setAttribute("aria-busy", "true");
     return Promise.all(pedidos).then(function (r) {
       var d = r[0], cap = capDe(d, c) || d.capitulos[0]; estado.c = cap.c;
@@ -234,7 +237,7 @@
     barra();
   }
   function trecho() {
-    var nums = numeros(), d = livros[estado.l + "/" + estado.cod], cap = capDe(d, estado.c), mapa = {};
+    var nums = numeros(), d = livros[estado.l + "/" + estado.cod + "/" + estado.c], cap = capDe(d, estado.c), mapa = {};
     cap.v.forEach(function (par) { mapa[par[0]] = par[1]; });
     var corpo = nums.map(function (n) { return (nums.length > 1 ? n + " " : "") + textoVerso(estado.l, n, mapa[n] || ""); }).join(" ");
     var ref = infoLivro(estado.l, estado.cod).b.nome + " " + estado.c + (estado.l === "en" ? ":" : ".") + faixas(nums);
