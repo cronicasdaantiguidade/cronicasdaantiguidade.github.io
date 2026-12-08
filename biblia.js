@@ -269,11 +269,21 @@
   }
 
   // ---------- tamanho da letra ----------
-  var TAM = "cronicas-biblia-letra";
+  // v1.3: a letra cresce com a tela (o texto ocupa o cartão sem a linha ficar mais longa);
+  // só grava quando o leitor aperta A- ou A+ (chave nova, a antiga gravava sempre 1.15)
+  var TAM = "cronicas-biblia-letra2";
+  function letraPadrao() {
+    var w = window.innerWidth || 1280;
+    return w >= 1600 ? 1.35 : w >= 1280 ? 1.25 : 1.15;
+  }
   function letra(delta) {
-    var atual = parseFloat(localStorage.getItem(TAM) || "1.15");
-    if (delta) atual = Math.min(1.6, Math.max(0.95, Math.round((atual + delta) * 100) / 100));
-    try { localStorage.setItem(TAM, atual); } catch (e) {}
+    var salvo = null;
+    try { salvo = localStorage.getItem(TAM); } catch (e) {}
+    var atual = parseFloat(salvo || letraPadrao());
+    if (delta) {
+      atual = Math.min(1.7, Math.max(0.95, Math.round((atual + delta) * 100) / 100));
+      try { localStorage.setItem(TAM, atual); } catch (e) {}
+    }
     document.documentElement.style.setProperty("--letra-biblia", atual + "rem");
   }
 
