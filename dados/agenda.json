@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-08 23:17",
+ "gerado_em": "2026-12-08 23:24",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
   {
@@ -20,11 +20,7 @@
     "en",
     "es"
    ],
-   "prologo": {
-    "pt": "No princípio, o homem andava com Deus num jardim onde tudo lhe foi dado. Só uma coisa foi pedida: obediência. Então uma voz contrária entra no jardim, e uma escolha muda tudo. Gênesis 2.4 a 3.10, versículo a versículo.",
-    "en": "In the beginning, man walked with God in a garden where everything was given to him. Only one thing was asked: obedience. Then a contrary voice enters the garden, and one choice changes everything. Genesis 2:4 to 3:10, verse by verse.",
-    "es": "En el principio, el hombre andaba con Dios en un huerto donde todo le fue dado. Solo una cosa le fue pedida: obediencia. Entonces una voz contraria entra en el huerto, y una decisión lo cambia todo. Génesis 2:4 a 3:10, versículo a versículo."
-   }
+   "prologo": {}
   }
  ]
 }
