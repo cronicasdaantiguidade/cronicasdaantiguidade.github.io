@@ -1,5 +1,6 @@
-/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.1 (08/12/2026) · OCULTA
-   Estrutura pronta, desligada (biblia.js: AUDIO_LIGADO = false). Ninguém baixa este arquivo enquanto estiver desligada.
+/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.2 (09/12/2026) · LIGADA (Gênesis 1 a 6, PT/EN/ES)
+   v0.2: se um versículo falhar ao baixar, segue para o próximo em vez de parar mudo.
+   Liga e desliga em biblia.js (AUDIO_LIGADO). Desligada, ninguém baixa este arquivo.
    Ideia do Paulo: um áudio POR VERSÍCULO, na voz do Cronista. Clicar num versículo e "Ouvir" toca aquele versículo e
    segue sozinho para o próximo até a pessoa parar; "Ouvir capítulo" começa do 1. O botão só aparece quando o
    capítulo está COMPLETO na voz escolhida (regra do Paulo: nada pela metade).
@@ -33,6 +34,7 @@
     if (!atual || v > atual.n) return parar();
     atual.v = v; marcar(v);
     if (!som) { som = new Audio(); som.preload = "none"; som.addEventListener("ended", function () { if (atual) tocar(atual.v + 1); });
+      som.addEventListener("error", function () { if (atual && atual.v && som.getAttribute("src")) tocar(atual.v + 1); });
       ["play", "pause"].forEach(function (ev) { som.addEventListener(ev, function () { desenharPainel(!!(atual && atual.v)); }); }); }
     som.src = url(atual, v); som.play().catch(function () {});
     // o próximo versículo já começa a baixar, para não haver silêncio entre eles

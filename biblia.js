@@ -233,6 +233,12 @@
   function escreverHash() {
     var h = "#" + estado.l + (estado.l2 ? "+" + estado.l2 : "") + "/" + estado.cod.toLowerCase() + "/" + estado.c + (estado.v ? "/" + estado.v : "");
     if (location.hash !== h) history.replaceState(null, "", h);
+    // 09/12/2026 (ADA, revisão noturna): o PT · EN · ES do topo leva a mesma passagem, no idioma escolhido
+    var resto = "/" + estado.cod.toLowerCase() + "/" + estado.c + (estado.v ? "/" + estado.v : "");
+    [].forEach.call(document.querySelectorAll(".idiomas a[hreflang]"), function (a) {
+      var x = a.getAttribute("hreflang").slice(0, 2);
+      if (LINGUAS.indexOf(x) >= 0) a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + x + resto);
+    });
   }
   function ir(cod, c, v) { estado.cod = cod; estado.c = c; estado.v = v; escreverHash(); return desenhar(); }
   function deHash() {
