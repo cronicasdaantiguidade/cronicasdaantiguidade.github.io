@@ -25,3 +25,8 @@
     });
   });
 })();
+/* v1.1 · 09/12/2026 · o clique do mouse não deixa o botão em foco (sem o destaque do Chrome); o teclado segue igual */
+document.addEventListener("mousedown", function (ev) {
+  var b = ev.target.closest && ev.target.closest("button, a[href]");
+  if (b && !b.matches("input, select, textarea")) ev.preventDefault();
+}, true);

@@ -33,7 +33,7 @@
   // BÍBLIA FALADA (08/12/2026): estrutura pronta e OCULTA até o primeiro capítulo completo na voz do Cronista.
   // Para ligar: true aqui e o capítulo no audio/indice.json. Desligada, o audio.js nem é baixado (performance).
   // Teste local só em 127.0.0.1 com ?audio=teste.
-  var AUDIO_LIGADO = false || (location.hostname === "127.0.0.1" && /[?&]audio=teste/.test(location.search));
+  var AUDIO_LIGADO = true || (location.hostname === "127.0.0.1" && /[?&]audio=teste/.test(location.search));
   function audio(o) {
     if (window.CronicasAudio) return window.CronicasAudio.preparar(o);
     var s = document.createElement("script"); s.src = BASE + "audio.js"; s.onload = function () { window.CronicasAudio.preparar(o); }; document.head.appendChild(s);
@@ -203,6 +203,10 @@
       b2.title = b2.getAttribute("aria-label") + ": " + z.nome + " " + z.c;
       b.onclick = b2.onclick = function () { ir(z.cod, z.c, null); window.scrollTo({ top: 0 }); };
     });
+    // 09/12/2026: o capítulo anterior e o próximo já vêm baixados quando a página fica livre (~1,3 KB cada),
+    // para a troca de capítulo não esperar a rede
+    var ja = function () { [-1, 1].forEach(function (d) { var z = vizinho(info, d); if (z) livro(estado.l, z.cod, z.c).catch(function () {}); }); };
+    if (window.requestIdleCallback) requestIdleCallback(ja, { timeout: 2000 }); else setTimeout(ja, 800);
   }
   function creditos() {
     var box = $("creditos"); box.textContent = "";

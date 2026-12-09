@@ -248,3 +248,19 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
    O texto continua selecionavel e copiavel; campos de digitar mantem o cursor. */
 html{caret-color:transparent}
 input,textarea,select,[contenteditable]:not([contenteditable="false"]){caret-color:auto}
+
+/* v1.1 · 09/12/2026 · destaque do Chrome no clique (o mesmo do Códice 1.9.0): o anel só aparece pelo teclado */
+:focus:not(:focus-visible){outline:none}
+/* v1.1 · Cronograma (agenda.html) e link da estreia */
+.estreia .ver-agenda{display:block;margin-top:6px;font:600 .9rem var(--texto);color:var(--terra);text-decoration:none}
+.estreia .ver-agenda:hover{text-decoration:underline}
+.agenda{list-style:none;padding:0;margin:28px 0;display:grid;gap:16px}
+.ag-item{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ag-data{display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);border-top:4px solid var(--terra);border-radius:10px;padding:8px 0;background:var(--sobre,transparent)}
+.ag-data b{font:400 2.2rem/1 var(--titulo,serif);color:var(--ink)}
+.ag-data span{font:600 .78rem var(--texto);text-transform:uppercase;letter-spacing:.08em;color:var(--terra)}
+.ag-txt h2{margin:4px 0 2px}
+.ag-txt .ref{margin:0;color:var(--ink-2,inherit);font-weight:600}
+.ag-txt .prologo{margin:10px 0 0;font-style:italic;max-width:70ch}
+.ag-vazio{margin:28px 0;font-style:italic}
+@media (max-width:560px){.ag-item{grid-template-columns:64px 1fr;gap:14px;padding:14px}.ag-data b{font-size:1.7rem}}

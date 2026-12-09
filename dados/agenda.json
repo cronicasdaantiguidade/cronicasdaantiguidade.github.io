@@ -1,0 +1,26 @@
+{
+ "gerado_em": "2026-12-08 23:05",
+ "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
+ "itens": [
+  {
+   "codigo": "CAS_PIL_001",
+   "quando": "2026-12-13T12:00:00-03:00",
+   "nome": {
+    "pt": "Da Criação à Queda",
+    "en": "Da Criação à Queda",
+    "es": "Da Criação à Queda"
+   },
+   "referencia": {
+    "pt": "Gênesis 2.4-3.10",
+    "en": "Genesis 2:4-3:10",
+    "es": "Génesis 2:4-3:10"
+   },
+   "idiomas": [
+    "pt",
+    "en",
+    "es"
+   ],
+   "prologo": {}
+  }
+ ]
+}
