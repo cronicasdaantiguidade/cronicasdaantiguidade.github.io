@@ -136,7 +136,7 @@ body.inicio footer{margin-top:clamp(8px,1.4vh,14px);padding-top:clamp(6px,1vh,12
 .capa img{width:100%;height:100%;object-fit:cover;display:block}
 .capa .dur,.capa .tipo{position:absolute;font:700 .7rem/1 var(--texto);padding:3px 5px;border-radius:3px;background:rgba(15,10,6,.78);color:#f3ead9}
 .capa .dur{right:4px;bottom:4px}
-.capa .tipo{left:4px;top:4px;letter-spacing:.06em;text-transform:uppercase}
+.capa .tipo{left:4px;bottom:4px;letter-spacing:.06em;text-transform:uppercase}
 .ep .info{display:grid;gap:4px;min-width:0}
 .ep .t{font-weight:600;line-height:1.3;font-size:.95rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .ep .meta{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
