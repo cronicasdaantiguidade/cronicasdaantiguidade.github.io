@@ -264,3 +264,7 @@ input,textarea,select,[contenteditable]:not([contenteditable="false"]){caret-col
 .ag-txt .prologo{margin:10px 0 0;font-style:italic;max-width:70ch}
 .ag-vazio{margin:28px 0;font-style:italic}
 @media (max-width:560px){.ag-item{grid-template-columns:64px 1fr;gap:14px;padding:14px}.ag-data b{font-size:1.7rem}}
+/* v1.2 · 09/12/2026 · o rodapé fica sempre no fim da página (mesmo em página curta) e no mesmo tamanho da capa em todas */
+body:not(.inicio) .wrap{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+body:not(.inicio) .wrap>main{flex:1 0 auto}
+footer{font-size:.82rem}
