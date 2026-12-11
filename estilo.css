@@ -420,3 +420,17 @@ dialog:focus,dialog:focus-visible{outline:none}
 .arte-dlg,.arte-dlg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;caret-color:transparent}
 .arte-dlg canvas{-webkit-user-drag:none}
 html.teclado :is(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+
+/* Sobre · cartão "Seus dados e nossas regras" (Paulo, 11/12/2026 ~12:35: "Cartão no fim do Sobre"): Privacidade e Termos
+   com ícone e uma frase cada; ocupa a largura toda abaixo das 2 colunas; rodapé e menu iguais */
+.sobre-colunas{display:grid;gap:18px;min-width:0}
+@media (min-width:960px){.doc.sobre{grid-template-columns:minmax(0,1fr)}.sobre-colunas{grid-template-columns:minmax(0,52rem) minmax(300px,46rem);justify-content:space-between;column-gap:clamp(40px,5vw,96px);align-items:start}}
+@media (min-width:1100px){.sobre-colunas{grid-template-columns:minmax(0,52rem) minmax(320px,46rem);column-gap:clamp(48px,5vw,96px)}}
+.regras{margin-top:clamp(20px,3vw,40px);border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:clamp(18px,2.6vw,30px) clamp(18px,3vw,36px);display:grid;gap:16px}
+.regras h2{margin:0}
+.regras-itens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px)}
+.regras-item{display:grid;gap:10px;align-content:start;justify-items:start}
+.regras-item p{margin:0;color:var(--ink2);max-width:38rem}
+.regras .btn-ic{display:inline-flex;align-items:center;gap:10px;color:var(--sobre);text-decoration:none;overflow-wrap:normal}
+.regras .btn-ic svg{width:20px;height:20px;flex:none}
+@media (max-width:720px){.regras-itens{grid-template-columns:minmax(0,1fr)}}
