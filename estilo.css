@@ -371,3 +371,7 @@ dialog.lista-marcas::backdrop{background:rgba(20,14,8,.45)}
 /* a letra padrão do leitor (biblia.js letraPadrao) já vale no 1º desenho: a coluna do texto não muda de largura quando o JS roda */
 @media (min-width:1280px){:root{--letra-biblia:1.25rem}}
 @media (min-width:1600px){:root{--letra-biblia:1.35rem}}
+/* F1.8 · vaga do botão "Ouvir capítulo": mesmas medidas do .audio-painel (audio.js), invisível; só quando o capítulo tem áudio */
+.audio-vaga{display:none}
+:root[data-audio-vaga] .audio-vaga{display:flex;justify-content:center;margin:6px 0 18px;visibility:hidden}
+.audio-vaga span{font:600 .95rem var(--texto);border:1px solid transparent;border-radius:999px;padding:8px 16px}

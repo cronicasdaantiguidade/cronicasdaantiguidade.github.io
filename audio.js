@@ -1,4 +1,4 @@
-/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.2 (09/12/2026) · LIGADA (Gênesis 1 a 6, PT/EN/ES)
+/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.3 (10/12/2026: tira a vaga do botão sem troca de layout) · v0.2 (09/12/2026) · LIGADA (Gênesis 1 a 6, PT/EN/ES)
    v0.2: se um versículo falhar ao baixar, segue para o próximo em vez de parar mudo.
    Liga e desliga em biblia.js (AUDIO_LIGADO). Desligada, ninguém baixa este arquivo.
    Ideia do Paulo: um áudio POR VERSÍCULO, na voz do Cronista. Clicar num versículo e "Ouvir" toca aquele versículo e
@@ -74,7 +74,11 @@
       var cap = m.capitulos[o.l + "/" + o.cod + "/" + o.c]; if (!cap) return;
       var voz = Object.keys(m.vozes).filter(function (k) { return cap[k] && cap[k].n >= o.n; })[0]; if (!voz) return;
       atual = { l: o.l, cod: o.cod, c: o.c, voz: voz, n: cap[voz].n, ext: cap[voz].ext || "mp3", v: 0 };
-    }).catch(function () {}).then(function () { desenharPainel(false); botaoBarra(); });
+    }).catch(function () {}).then(function () {
+      // 10/12/2026 (F1.8): a vaga guardada pelo <head> sai no mesmo instante em que o botão entra (sem empurrar o texto)
+      var vg = document.querySelector(".audio-vaga"); if (vg) vg.remove();
+      desenharPainel(false); botaoBarra();
+    });
   }
   if (!document.getElementById("audio-estilo")) {
     var s = document.createElement("style"); s.id = "audio-estilo";
