@@ -1,9 +1,9 @@
-/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.4 (11/12/2026, F1.9 · D40)
+/* Bíblia falada · Crônicas da Antiguidade Sagrada · v0.4.1 (11/12/2026, F1.9 · D40)
    v0.4: o Paulo testou no app (11/12): "ouvir" não tinha pausa nem parada, apertar de novo recomeçava o capítulo e
          seguia sozinho para o próximo versículo. Agora:
          · um botão só ▶/⏸: tocar e pausar; a pausa guarda o lugar (o mesmo versículo, no mesmo segundo);
          · ⏹ parar: para e volta ao começo do capítulo;
-         · "Seguir sozinho": quando ligado, ao fim de um versículo toca o próximo. DESLIGADO por padrão; a escolha fica
+         · "Seguir sozinho" (aparece com o áudio em andamento): quando ligado, ao fim de um versículo toca o próximo. DESLIGADO por padrão; a escolha fica
            guardada no aparelho (localStorage "cronicas-audio-seguir"). Desligado, toca um versículo e para, pronto
            para o próximo (o ▶ seguinte continua dali);
          · com áudio em andamento, os controles flutuam no alto da tela, logo abaixo da barra do leitor (não somem ao
@@ -114,11 +114,12 @@
     if (emCurso) {
       var s = botao("audio-parar", ICONE.parar, null, t.parar); s.onclick = parar; painel.appendChild(s);
       var onde = el("span", "audio-onde"); onde.appendChild(el("span", "audio-vers", t.vers + " ")); onde.appendChild(document.createTextNode(atual.v + "/" + atual.n)); painel.appendChild(onde);
+      // a opção só aparece com o áudio em andamento: antes disso o painel tem o tamanho da vaga (sem troca de layout)
+      var sg = el("button", "audio-seguir", t.seguirSo); sg.type = "button"; sg.title = t.seguirDica;
+      sg.setAttribute("aria-pressed", lerSeguir() ? "true" : "false");
+      sg.onclick = function () { gravarSeguir(!lerSeguir()); desenhar(); };
+      painel.appendChild(sg);
     }
-    var sg = el("button", "audio-seguir", t.seguirSo); sg.type = "button"; sg.title = t.seguirDica;
-    sg.setAttribute("aria-pressed", lerSeguir() ? "true" : "false");
-    sg.onclick = function () { gravarSeguir(!lerSeguir()); desenhar(); };
-    painel.appendChild(sg);
   }
   function botaoBarra() {                           // "Ouvir" na barra dos versículos selecionados: toca o 1º selecionado
     var barra = $("acoes-versos"); if (!barra) return;
@@ -135,8 +136,7 @@
     if (!painel) {
       lugar = el("div", "audio-lugar");
       painel = el("div", "audio-painel"); painel.hidden = true; painel.setAttribute("role", "group"); painel.setAttribute("aria-label", (TXT[ui] || TXT.pt).controles);
-      lugar.appendChild(painel);
-      var tit = $("titulo"); if (tit) tit.insertAdjacentElement("afterend", lugar);
+      lugar.appendChild(painel);                     // entra no DOM só junto com a saída da vaga (abaixo)
     }
     // o mesmo capítulo desenhado de novo (lado a lado, versículo marcado...) não interrompe o que está tocando
     if (atual && atual.l === o.l && atual.cod === o.cod && atual.c === o.c) { if (atual.v) marcar(atual.v, false); desenhar(); botaoBarra(); return Promise.resolve(); }
@@ -147,17 +147,19 @@
       atual = { l: o.l, cod: o.cod, c: o.c, voz: voz, n: cap[voz].n, ext: cap[voz].ext || "mp3", v: 0, tocando: false, carregado: false };
     }).catch(function () {}).then(function () {
       // v0.3: a vaga guardada pelo <head> sai no mesmo instante em que o botão entra (sem empurrar o texto)
-      var vg = document.querySelector(".audio-vaga"); if (vg) vg.remove();
+      var vg = document.querySelector(".audio-vaga");
+      if (!lugar.isConnected) { if (vg) vg.replaceWith(lugar); else { var tit = $("titulo"); if (tit) tit.insertAdjacentElement("afterend", lugar); } }
+      else if (vg) vg.remove();
       desenhar(); botaoBarra();
     });
   }
   if (!document.getElementById("audio-estilo")) {
     var s = document.createElement("style"); s.id = "audio-estilo";
     s.textContent = ".audio-painel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;justify-content:center;margin:6px 0 18px}.audio-painel[hidden]{display:none}" +
-      ".audio-painel button{display:inline-flex;align-items:center;gap:6px;font:600 .95rem var(--texto);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}" +
+      ".audio-painel button{display:inline-flex;align-items:center;gap:6px;font:600 .95rem var(--texto);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;box-sizing:border-box;height:40px;padding:0 16px;cursor:pointer}" +
       ".audio-painel button svg{width:1.05em;height:1.05em;flex:none}" +
       ".audio-painel .audio-cap{background:var(--indigo);border-color:var(--indigo);color:var(--sobre)}" +
-      ".audio-painel .audio-parar{padding:8px 11px}" +
+      ".audio-painel .audio-parar{padding:0 11px}" +
       ".audio-painel .audio-seguir{color:var(--ink2)}" +
       ".audio-painel .audio-seguir::before{content:'';width:.9em;height:.9em;border:1.5px solid currentColor;border-radius:3px;box-sizing:border-box}" +
       ".audio-painel .audio-seguir[aria-pressed=true]{color:var(--indigo);border-color:var(--indigo)}" +
@@ -166,7 +168,7 @@
       // em andamento: flutua no alto da tela, sem empurrar nada (posição fixa; o .audio-lugar guarda a altura)
       ".audio-painel.flutua{position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,0);z-index:25;margin:0;width:max-content;max-width:calc(100vw - 24px);" +
       "background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:12px;padding:8px 10px;box-shadow:0 14px 34px -16px rgba(0,0,0,.55)}" +
-      "@media(max-width:480px){.audio-painel.flutua{gap:6px 8px;padding:7px 8px}.audio-painel.flutua button{padding:7px 12px;font-size:.9rem}.audio-painel.flutua .audio-parar{padding:7px 10px}.audio-painel.flutua .audio-vers{display:none}}" +
+      "@media(max-width:480px){.audio-painel.flutua{gap:6px 8px;padding:7px 8px}.audio-painel.flutua button{height:38px;padding:0 12px;font-size:.9rem}.audio-painel.flutua .audio-parar{padding:0 10px}.audio-painel.flutua .audio-vers{display:none}}" +
       ".verso.tocando{background:color-mix(in srgb,var(--terra) 16%,transparent);border-radius:4px}";
     document.head.appendChild(s);
   }

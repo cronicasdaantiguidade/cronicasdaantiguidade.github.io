@@ -374,4 +374,4 @@ dialog.lista-marcas::backdrop{background:rgba(20,14,8,.45)}
 /* F1.8 · vaga do botão "Ouvir capítulo": mesmas medidas do .audio-painel (audio.js), invisível; só quando o capítulo tem áudio */
 .audio-vaga{display:none}
 :root[data-audio-vaga] .audio-vaga{display:flex;justify-content:center;margin:6px 0 18px;visibility:hidden}
-.audio-vaga span{font:600 .95rem var(--texto);border:1px solid transparent;border-radius:999px;padding:8px 16px}
+.audio-vaga span{font:600 .95rem var(--texto);border:1px solid transparent;border-radius:999px;box-sizing:border-box;height:40px;display:inline-flex;align-items:center;padding:0 16px 0 calc(22px + 1.05em)}
