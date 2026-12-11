@@ -114,6 +114,8 @@
       ".arte-aviso{color:var(--ink2);padding:24px 0}@media (max-width:820px){.arte-grade{grid-template-columns:1fr}.arte-grade canvas{max-width:420px;margin:0 auto}}";
     document.head.appendChild(s);
   }
+  // RP-027: nada fica selecionado na Arte (nem o cursor de texto que o clique deixa, que abre o mini menu do Edge)
+  function limparSelecao() { var s = window.getSelection && window.getSelection(); if (s && s.rangeCount) s.removeAllRanges(); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function nomeArquivo(x, i) { return ("cronicas-" + x.cod + "-" + x.c + "-" + x.nums[0] + (x.nums.length > 1 ? "-" + x.nums[x.nums.length - 1] : "") + "-" + (x.l || "pt") + "-" + (i + 1) + ".jpg").toLowerCase(); }
 
@@ -181,11 +183,13 @@
       var topo = el("div", "arte-topo"), outras = el("button", null, t.outras), fechar = el("button", null, t.fechar);
       outras.onclick = function () { montar(true); }; fechar.onclick = function () { dlg.close(); };
       topo.appendChild(outras); topo.appendChild(fechar); dlg.appendChild(topo);
-      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); limparSelecao(); });
+      dlg.addEventListener("close", limparSelecao);
       document.body.appendChild(dlg);
     }
     usadas = {};
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    limparSelecao();
     montar(true);
   }
   window.CronicasArte = { abrir: abrir };

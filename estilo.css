@@ -414,4 +414,9 @@ input,textarea,select,[contenteditable="true"]{caret-color:auto}
 body :is(summary,button,.info,a,[role="button"],label){-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 summary:focus,button:focus,a:focus,[tabindex]:focus,summary:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:none}
 ::selection{background:rgba(120,150,200,.28)}
+/* RP-027 · a Arte do versículo (Paulo, 11/12/2026: "na tela da arte ainda aparece aquele negócio de seleção"): a janela
+   inteira não seleciona (imagem, títulos e botões); sem cursor de texto, sem mini menu de seleção, sem contorno na janela */
+dialog:focus,dialog:focus-visible{outline:none}
+.arte-dlg,.arte-dlg *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;caret-color:transparent}
+.arte-dlg canvas{-webkit-user-drag:none}
 html.teclado :is(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--terra);outline-offset:2px}
