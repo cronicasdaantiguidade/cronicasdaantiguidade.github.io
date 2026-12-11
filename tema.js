@@ -52,3 +52,8 @@ document.addEventListener("mousedown", function (ev) {
   var b = ev.target.closest && ev.target.closest("button, a[href], summary");
   if (b && !b.matches("input, select, textarea")) ev.preventDefault();
 }, true);
+
+/* RP-027 (11/12/2026): foco visível só para quem navega pelo teclado; o clique e o toque desligam */
+(function () { var r = document.documentElement;
+  document.addEventListener("keydown", function (e) { if (e.key === "Tab") r.classList.add("teclado"); }, true);
+  document.addEventListener("pointerdown", function () { r.classList.remove("teclado"); }, true); })();

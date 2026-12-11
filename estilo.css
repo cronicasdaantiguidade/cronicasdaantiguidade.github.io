@@ -23,7 +23,6 @@ nav a:hover,nav a[aria-current]{color:var(--terra)}
 .tema{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:transparent;cursor:pointer;font:inherit}
 .tema span{width:28px;height:24px;display:grid;place-items:center;border-radius:999px;font-size:14px;line-height:1;color:var(--ink3)}
 .tema span.on{background:var(--indigo);color:var(--sobre)}
-.tema:focus-visible,a:focus-visible{outline:2px solid var(--terra);outline-offset:3px}
 h1,h2{font-family:var(--pena);font-weight:400;line-height:1.12;text-wrap:balance;margin:0;color:var(--indigo)}
 h1{font-size:clamp(2.4rem,5.2vw,4rem)}
 h2{font-size:clamp(1.55rem,2.6vw,2.15rem);margin-top:8px;color:var(--ink)}
@@ -70,7 +69,6 @@ body.inicio footer{margin-top:clamp(8px,1.4vh,14px);padding-top:clamp(6px,1vh,12
 .barra-leitor .campo{display:grid;gap:4px;min-width:0}
 .barra-leitor .campo>span{font:700 .7rem/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;color:var(--terra)}
 .barra-leitor select,.barra-leitor input,.barra-leitor button{font:600 .98rem/1.2 var(--texto);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-height:40px}
-.barra-leitor select:focus-visible,.barra-leitor input:focus-visible,.barra-leitor button:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
 .barra-leitor .livro select{min-width:13rem}
 .barra-leitor .busca{grid-template-columns:auto auto;column-gap:6px}
 .barra-leitor .busca>span{grid-column:1/-1}
@@ -284,7 +282,6 @@ footer{font-size:.82rem}
 /* v1.4 · 09/12/2026 · revisão noturna (ADA): atalho "pular para o conteúdo", foco visível em todo controle e área de toque de 44 px no celular, sem mudar o desenho */
 .pular{position:absolute;left:16px;top:-80px;z-index:10;background:var(--indigo);color:var(--sobre);padding:10px 16px;border-radius:4px;font-weight:700;text-decoration:none}
 .pular:focus{top:8px}
-button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
 @media (pointer:coarse){
 header.top nav a,.tema,.faixa-top a,a.todos,.passos-cap button,.barra-leitor button,.audio-painel button{position:relative}
 header.top nav a::after,.tema::after,.faixa-top a::after,a.todos::after,.passos-cap button::after,.barra-leitor button::after,.audio-painel button::after{content:"";position:absolute;inset:-3px -10px}
@@ -406,3 +403,15 @@ header.top .menu a svg{width:22px;height:22px}
 .acoes-versos{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .aviso-app{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 }
+
+/* RP-027 · Clique limpo (Paulo, 11/12/2026 08:01): ao clicar num controle não aparece retângulo de seleção, contorno
+   de foco nem cursor piscando (navegação por cursor do Chrome, F7, faz o clique contar como :focus-visible).
+   O texto comum continua selecionável. Quem navega pelo teclado (Tab) vê o foco: a classe html.teclado liga no Tab
+   e desliga no primeiro clique ou toque. */
+html{-webkit-tap-highlight-color:transparent}
+body{caret-color:transparent}
+input,textarea,select,[contenteditable="true"]{caret-color:auto}
+body :is(summary,button,.info,a,[role="button"],label){-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+summary:focus,button:focus,a:focus,[tabindex]:focus,summary:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:none;box-shadow:none}
+::selection{background:rgba(120,150,200,.28)}
+html.teclado :is(a,button,summary,select,input,textarea,[tabindex]):focus-visible{outline:2px solid var(--terra);outline-offset:2px}

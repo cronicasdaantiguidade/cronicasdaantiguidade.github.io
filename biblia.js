@@ -356,7 +356,7 @@
     var segura = null;
     b.addEventListener("pointerover", function (ev) { var x = ev.target.closest("[data-dica]"); if (x && ev.pointerType === "mouse") dica(x); });
     b.addEventListener("pointerout", function (ev) { if (ev.pointerType === "mouse") some(); });
-    b.addEventListener("focusin", function (ev) { var x = ev.target.closest("[data-dica]"); if (x && x.matches(":focus-visible")) dica(x); });
+    b.addEventListener("focusin", function (ev) { var x = ev.target.closest("[data-dica]"); if (x && document.documentElement.classList.contains("teclado")) dica(x); });
     b.addEventListener("touchstart", function (ev) { var x = ev.target.closest("[data-dica]"); clearTimeout(segura); if (x) segura = setTimeout(function () { dica(x); }, 450); }, { passive: true });
     b.addEventListener("touchend", function () { clearTimeout(segura); });
     b.addEventListener("contextmenu", function (ev) { if (ev.target.closest("[data-dica]")) ev.preventDefault(); });
