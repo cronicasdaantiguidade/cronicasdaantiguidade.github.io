@@ -126,8 +126,14 @@
     var b = barra.querySelector(".acao-ouvir");
     if (!atual) { if (b) b.remove(); return; }
     if (b) return;
-    b = el("button", "acao-ouvir", (TXT[ui] || TXT.pt).ouvir); b.type = "button";
-    b.onclick = function () { var s = window.CronicasBiblia ? window.CronicasBiblia.selecionados() : []; if (s.length) tocar(s[0]); };
+    var ir = function () { var s = window.CronicasBiblia ? window.CronicasBiblia.selecionados() : []; if (s.length) tocar(s[0]); };
+    if (window.CronicasBarra) {                      // 11/12/2026 (F1.10 B): só ícone, nome na dica, antes do separador
+      b = window.CronicasBarra.botao("ouvir", (TXT[ui] || TXT.pt).ouvir, ir);
+      var m = barra.querySelector(".bv-linha .acao-marcar");
+      if (m) m.parentNode.insertBefore(b, m); else window.CronicasBarra.antesDoSeparador(b);
+      return;
+    }
+    b = el("button", "acao-ouvir", (TXT[ui] || TXT.pt).ouvir); b.type = "button"; b.onclick = ir;
     barra.insertBefore(b, barra.querySelector(".acao-limpar"));
   }
   // chamado pelo biblia.js depois de desenhar cada capítulo

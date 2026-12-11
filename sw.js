@@ -1,7 +1,7 @@
 /* sw.js · Crônicas como app (PWA) · ADA, 09/12/2026
    Regra: com internet, tudo vem da rede (o site nunca fica velho); a cópia guardada só serve sem internet.
    Áudio (.mp3) e pedidos com Range não são guardados (pesados; o tocador pede pedaços). */
-var CACHE = "cronicas-v2"; // v2 · 10/12/2026: cabeçalho novo, app.js e marcas.js (F1)
+var CACHE = "cronicas-v3"; // v3 · 11/12/2026: menu com ícone e nome (F1.4 A) e barra dos versículos em uma linha (F1.10 B)
 var BASICO = ["./", "biblia.html", "agenda.html", "estilo.css", "tema.js", "biblia.js", "audio.js", "app.js", "marcas.js",
   "fontes/sourcesans3.woff2", "fontes/imfell.woff2", "fontes/imfell-sc.woff2", "favicon.svg", "icone-192.png"];
 self.addEventListener("install", function (ev) {

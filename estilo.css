@@ -172,18 +172,29 @@ body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 .texto .verso{cursor:pointer;border-radius:4px;transition:background-color .12s}
 .texto .verso:hover{background:color-mix(in srgb,var(--indigo) 7%,transparent)}
 .texto .verso.sel{background:color-mix(in srgb,var(--indigo) 18%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--indigo) 18%,transparent);text-decoration:underline dotted color-mix(in srgb,var(--indigo) 60%,transparent);text-underline-offset:4px}
-.acoes-versos{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:12px;padding:10px 14px;box-shadow:0 14px 34px -16px rgba(0,0,0,.55)}
+/* F1.10 · B · uma linha (Paulo, 11/12/2026): 4 ações universais só com ícone (nome na dica), Arte com ícone e nome, cores só em Marcar */
+.acoes-versos{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;width:max-content;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:14px;padding:8px 12px 12px;box-shadow:0 14px 34px -16px rgba(0,0,0,.55)}
 .acoes-versos[hidden]{display:none}
-.acoes-versos .conta{font-weight:700;color:var(--ink);margin-right:4px}
-.acoes-versos button{font:600 .95rem/1.2 var(--texto);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:38px}
-.acoes-versos button:hover{border-color:var(--terra);color:var(--terra)}
-.acoes-versos .acao-whats{background:var(--indigo);color:var(--sobre);border-color:var(--indigo)}
-.acoes-versos .acao-whats:hover{background:var(--terra);border-color:var(--terra);color:var(--sobre)}
-.acoes-versos .acao-limpar{background:transparent;color:var(--ink3)}
+.acoes-versos .bv-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.acoes-versos .conta{font-weight:700;color:var(--ink)}
+.acoes-versos .bv-linha{display:flex;flex-wrap:nowrap;align-items:center;gap:8px}
+.acoes-versos button{font:600 .92rem/1.15 var(--texto);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;cursor:pointer;padding:0}
+.acoes-versos button:hover,.acoes-versos button:focus-visible{border-color:var(--terra);color:var(--terra)}
+.acoes-versos button svg{width:22px;height:22px;flex:none}
+.acoes-versos .ic{width:46px;height:46px;min-height:0;display:grid;place-items:center}
+.acoes-versos .ic.ok{color:var(--indigo);border-color:var(--indigo)}
+.acoes-versos .ic[aria-expanded=true]{border-color:var(--indigo);color:var(--indigo);background:color-mix(in srgb,var(--indigo) 10%,var(--paper))}
+.acoes-versos .fechar{width:38px;height:38px;border-color:transparent;background:transparent;color:var(--ink3)}
+.acoes-versos .fechar svg{width:20px;height:20px}
+.acoes-versos .rot{display:inline-flex;align-items:center;gap:6px;height:46px;padding:0 14px;border-radius:12px;white-space:nowrap}
 .acoes-versos .acao-arte{background:var(--terra);color:#fff;border-color:var(--terra)}
-.acoes-versos .acao-arte:hover{filter:brightness(1.08);color:#fff}
+.acoes-versos .acao-arte:hover,.acoes-versos .acao-arte:focus-visible{filter:brightness(1.08);color:#fff;border-color:var(--terra)}
+.acoes-versos .sep{width:1px;height:28px;background:var(--line);margin:0 2px;flex:none}
+.acoes-versos.so-compart .acao-whats,.acoes-versos.so-compart .acao-email{display:none}
+.dica-acao{position:fixed;z-index:40;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--paper);font:600 .85rem/1.2 var(--texto);pointer-events:none;transform:translate(-50%,-100%);white-space:nowrap}
+.dica-acao[hidden]{display:none}
 .creditos-biblia .nota-ortografia{color:var(--ink2)}
-@media (max-width:760px){.barra-leitor .vers,.barra-leitor .setas-topo{flex:1 1 40%}.acoes-versos{left:12px;right:12px;transform:none;max-width:none}}
+@media (max-width:760px){.barra-leitor .vers,.barra-leitor .setas-topo{flex:1 1 40%}.acoes-versos{left:12px;right:12px;transform:none;width:auto;max-width:none}.acoes-versos .bv-linha{flex-wrap:wrap}}
 
 /* Lista de alterações de ortografia (08/12/2026) */
 .alteracoes{max-width:1500px;margin-inline:auto;width:100%}
@@ -345,6 +356,7 @@ header.top .ctrl{grid-area:ctrl;display:flex;align-items:center;gap:8px;justify-
 .texto .verso[data-cor="5"]:not(.sel){background:color-mix(in srgb,var(--m5) 22%,transparent)}
 .texto .verso[data-cor="6"]:not(.sel){background:color-mix(in srgb,var(--m6) 24%,transparent)}
 .cores-marca{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.acoes-versos .cores-marca{margin-bottom:8px}.cores-marca[hidden]{display:none}.acoes-versos .cores-marca .tirar{border-radius:8px;padding:6px 10px;margin-left:4px}
 .cores-marca .cor{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
 .cores-marca .cor:hover{box-shadow:0 0 0 2px var(--ink2)}
 .cores-marca .cor[data-cor="1"]{background:var(--m1)}.cores-marca .cor[data-cor="2"]{background:var(--m2)}.cores-marca .cor[data-cor="3"]{background:var(--m3)}
@@ -377,3 +389,20 @@ dialog.lista-marcas::backdrop{background:rgba(20,14,8,.45)}
 .audio-vaga{display:none}
 :root[data-audio-vaga] .audio-vaga{display:flex;justify-content:center;margin:6px 0 18px;visibility:hidden}
 .audio-vaga span{font:600 .95rem var(--texto);border:1px solid transparent;border-radius:999px;box-sizing:border-box;height:40px;display:inline-flex;align-items:center;padding:0 16px 0 calc(22px + 1.05em)}
+/* F1.4 · A · ícone e nome (Paulo, 11/12/2026): 5 destinos no menu; Privacidade e Termos só no rodapé.
+   No celular (até 760 px) o menu vira barra de abas embaixo, ao alcance do polegar, como num app. */
+header.top .menu{gap:4px 6px}
+header.top .menu a{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border-radius:8px}
+header.top .menu a svg{width:20px;height:20px;flex:none}
+header.top .menu a[aria-current]{background:color-mix(in srgb,var(--terra) 9%,transparent)}
+header.top nav.menu a::after{inset:0}
+@media (max-width:760px){
+header.top{grid-template-areas:"marca ctrl"}
+header.top .menu{position:fixed;left:0;right:0;bottom:0;z-index:18;display:flex;flex-wrap:nowrap;justify-content:space-around;gap:0;background:var(--panel);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 24px -18px rgba(0,0,0,.5)}
+header.top .menu a{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:6px 2px;font-size:.72rem;line-height:1.1;text-align:center}
+header.top .menu a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header.top .menu a svg{width:22px;height:22px}
+.wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.acoes-versos{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+.aviso-app{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
+}

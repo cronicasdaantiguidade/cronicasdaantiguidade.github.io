@@ -1,4 +1,4 @@
-/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.2 (10/12/2026: número do versículo preso à 1ª palavra; marcas.js só no app) · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
+/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.3 (11/12/2026: barra dos versículos em uma linha, F1.10 B) · v1.2 (10/12/2026: número do versículo preso à 1ª palavra; marcas.js só no app) · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
    Dados: biblia/<pt|en|es>/indice.json e biblia/<lingua>/<COD>/<cap>.json (um arquivo por capítulo, 08/12/2026), carregados sob demanda.
    O livro inteiro segue em biblia/<lingua>/<COD>.json (fonte dos capítulos; o leitor não baixa).
    Endereço: biblia.html#pt/gen/1 (ou #pt/gen/1/16 para marcar o versículo; #pt+en/... para lado a lado). */
@@ -17,9 +17,9 @@
   var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
 
   var EXTRA = {
-    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", limpar: "Limpar", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada (acentuação e erros de digitação). Nenhuma palavra foi trocada, tirada ou acrescentada.", lista: "Lista de alterações" },
-    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", limpar: "Clear", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada (accents and typing errors). No word was changed, removed or added.", lista: "List of changes" },
-    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", limpar: "Limpiar", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", lista: "Lista de cambios" }
+    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada (acentuação e erros de digitação). Nenhuma palavra foi trocada, tirada ou acrescentada.", lista: "Lista de alterações" },
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada (accents and typing errors). No word was changed, removed or added.", lista: "List of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", lista: "Lista de cambios" }
   };
   Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
   // NOTA DE ORTOGRAFIA (ligada em 08/12/2026, revisão v1): aparece junto do crédito de cada versão que teve alteração
@@ -293,31 +293,78 @@
     b.hidden = !n;
     if (n) b.querySelector(".conta").textContent = n === 1 ? t.sel1 : t.seln.replace("{n}", n);
   }
+  // v1.3 (11/12/2026, F1.10, Paulo escolheu "B · uma linha"): compartilhar, copiar, ouvir e marcar só com ícone (o nome
+  // aparece no toque longo, no mouse e no teclado); Arte com ícone e nome; no celular com Compartilhar do aparelho,
+  // WhatsApp e E-mail saem da barra (o Compartilhar já tem os dois). As cores só abrem em Marcar (marcas.js, no app).
+  var ICO = {
+    compart: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/>',
+    copiar: '<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/>',
+    ok: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    ouvir: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+    marcar: '<path d="m14.5 4.5 5 5L10 19H5v-5z"/><path d="M12.5 6.5l5 5"/><path d="M4 21.5h16"/>',
+    arte: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.7"/><path d="m4 17 5-5 4 4 2.5-2.5L20 18"/>',
+    whats: '<path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.5z"/>',
+    email: '<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+    limpar: '<path d="M6 6l12 12M18 6 6 18"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICO[k] + "</svg>"; }
+  // botão da barra: "ic" = só ícone (nome no aria-label e na dica); "rot" = ícone e nome
+  function botaoAcao(k, nome, tipo, fn) {
+    var e = document.createElement("button"); e.type = "button"; e.className = tipo + " acao-" + k;
+    if (tipo.split(" ")[0] === "ic") { e.innerHTML = svg(k); e.setAttribute("aria-label", nome); e.setAttribute("data-dica", nome); }
+    else e.innerHTML = svg(k) + "<span>" + nome + "</span>";
+    if (fn) e.addEventListener("click", function () { fn(numeros().length ? trecho() : null, e); });
+    return e;
+  }
+  var dicaEl = null, dicaT = null;
+  function dica(b, texto) {
+    if (!dicaEl) { dicaEl = document.createElement("div"); dicaEl.className = "dica-acao"; dicaEl.setAttribute("role", "tooltip"); dicaEl.hidden = true; document.body.appendChild(dicaEl); }
+    var r = b.getBoundingClientRect();
+    dicaEl.textContent = texto || b.getAttribute("data-dica"); dicaEl.hidden = false;
+    dicaEl.style.left = Math.round(r.left + r.width / 2) + "px"; dicaEl.style.top = Math.round(r.top - 8) + "px";
+    clearTimeout(dicaT); dicaT = setTimeout(function () { dicaEl.hidden = true; }, 1600);
+  }
+  function some() { if (dicaEl) dicaEl.hidden = true; }
   function montarBarra() {
     var t = TXT[UI], b = document.createElement("div");
     b.id = "acoes-versos"; b.className = "acoes-versos"; b.hidden = true; b.setAttribute("role", "toolbar"); b.setAttribute("aria-label", t.acoes);
-    var c = document.createElement("span"); c.className = "conta"; c.setAttribute("aria-live", "polite"); b.appendChild(c);
-    var botoes = [
-      ["whats", function (x) { window.open("https://wa.me/?text=" + encodeURIComponent(x.texto + "\n" + x.url), "_blank", "noopener"); }],
-      ["email", function (x) { location.href = "mailto:?subject=" + encodeURIComponent(x.ref) + "&body=" + encodeURIComponent(x.texto + "\n\n" + x.url); }],
-      ["copiar", function (x, el) {
-        var txt = x.texto + "\n" + x.url, ok = function () { el.textContent = t.copiado; setTimeout(function () { el.textContent = t.copiar; }, 1600); };
-        if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {}); }]
-    ];
-    if (navigator.share) botoes.push(["compart", function (x) { navigator.share({ title: x.ref, text: x.texto, url: x.url }).catch(function () {}); }]);
-    botoes.push(["arte", function (x) {                // arte.js só baixa no primeiro clique (performance)
+    var topo = document.createElement("div"); topo.className = "bv-topo";
+    var c = document.createElement("span"); c.className = "conta"; c.setAttribute("aria-live", "polite"); topo.appendChild(c);
+    topo.appendChild(botaoAcao("limpar", t.limpar, "ic fechar", function () { numeros().forEach(alternar); some(); }));
+    b.appendChild(topo);
+    var linha = document.createElement("div"); linha.className = "bv-linha";
+    if (navigator.share) linha.appendChild(botaoAcao("compart", t.compart, "ic", function (x) { if (x) navigator.share({ title: x.ref, text: x.texto, url: x.url }).catch(function () {}); }));
+    linha.appendChild(botaoAcao("copiar", t.copiar, "ic", function (x, el) {
+      if (!x || !navigator.clipboard) return;
+      navigator.clipboard.writeText(x.texto + "\n" + x.url).then(function () {
+        el.innerHTML = svg("ok"); el.classList.add("ok"); dica(el, t.copiado);
+        setTimeout(function () { el.innerHTML = svg("copiar"); el.classList.remove("ok"); }, 1600);
+      }, function () {});
+    }));
+    var sep = document.createElement("span"); sep.className = "sep"; sep.setAttribute("aria-hidden", "true"); linha.appendChild(sep);
+    linha.appendChild(botaoAcao("arte", t.arte_curto, "rot", function (x) {     // arte.js só baixa no primeiro clique (performance)
       if (!x) return;
       if (window.CronicasArte) return window.CronicasArte.abrir(x);
       var s = document.createElement("script"); s.src = BASE + "arte.js"; s.onload = function () { window.CronicasArte.abrir(x); }; document.head.appendChild(s);
-    }]);
-    botoes.push(["limpar", function () { numeros().forEach(alternar); }]);
-    botoes.forEach(function (p) {
-      var e = document.createElement("button"); e.type = "button"; e.textContent = t[p[0]]; e.className = "acao-" + p[0];
-      e.addEventListener("click", function () { p[1](numeros().length ? trecho() : null, e); });
-      b.appendChild(e);
-    });
+    }));
+    linha.appendChild(botaoAcao("whats", t.whats, "rot", function (x) { if (x) window.open("https://wa.me/?text=" + encodeURIComponent(x.texto + "\n" + x.url), "_blank", "noopener"); }));
+    linha.appendChild(botaoAcao("email", t.email, "rot", function (x) { if (x) location.href = "mailto:?subject=" + encodeURIComponent(x.ref) + "&body=" + encodeURIComponent(x.texto + "\n\n" + x.url); }));
+    b.appendChild(linha);
+    // no celular com o Compartilhar do aparelho, WhatsApp e E-mail saem (o Compartilhar já tem os dois)
+    if (navigator.share && window.matchMedia && matchMedia("(pointer:coarse)").matches) b.classList.add("so-compart");
+    // dica: mouse em cima, toque longo (450 ms) ou foco pelo teclado; vale também para Ouvir e Marcar (audio.js, marcas.js)
+    var segura = null;
+    b.addEventListener("pointerover", function (ev) { var x = ev.target.closest("[data-dica]"); if (x && ev.pointerType === "mouse") dica(x); });
+    b.addEventListener("pointerout", function (ev) { if (ev.pointerType === "mouse") some(); });
+    b.addEventListener("focusin", function (ev) { var x = ev.target.closest("[data-dica]"); if (x && x.matches(":focus-visible")) dica(x); });
+    b.addEventListener("touchstart", function (ev) { var x = ev.target.closest("[data-dica]"); clearTimeout(segura); if (x) segura = setTimeout(function () { dica(x); }, 450); }, { passive: true });
+    b.addEventListener("touchend", function () { clearTimeout(segura); });
+    b.addEventListener("contextmenu", function (ev) { if (ev.target.closest("[data-dica]")) ev.preventDefault(); });
     document.body.appendChild(b);
   }
+  // para o audio.js e o marcas.js porem os botões deles com o mesmo desenho, antes do separador
+  window.CronicasBarra = { botao: function (k, nome, fn) { var e = botaoAcao(k, nome, "ic"); if (fn) e.addEventListener("click", fn); return e; },
+    antesDoSeparador: function (e) { var b = $("acoes-versos"); if (b) b.querySelector(".bv-linha").insertBefore(e, b.querySelector(".bv-linha .sep")); } };
 
   // ---------- tamanho da letra ----------
   // v1.3: a letra cresce com a tela (o texto ocupa o cartão sem a linha ficar mais longa);

@@ -15,9 +15,9 @@
     es: ["Escarlata", "Oro", "Oliva", "Cielo", "Índigo", "Púrpura"]
   }[L];
   var T = {
-    pt: { marcar: "Marcar com", tirar: "Tirar cor", titulo: "Minhas marcações", vazio: "Você ainda não marcou nenhum versículo. Toque num versículo, escolha a cor e ele fica marcado neste aparelho.", fechar: "Fechar", remover: "Tirar esta marcação", nota: "Ficam só neste aparelho." },
-    en: { marcar: "Highlight with", tirar: "Remove color", titulo: "My highlights", vazio: "You have not highlighted any verse yet. Tap a verse, choose a color and it stays highlighted on this device.", fechar: "Close", remover: "Remove this highlight", nota: "Kept only on this device." },
-    es: { marcar: "Marcar con", tirar: "Quitar color", titulo: "Mis marcas", vazio: "Todavía no marcó ningún versículo. Toque un versículo, elija el color y queda marcado en este dispositivo.", fechar: "Cerrar", remover: "Quitar esta marca", nota: "Se guardan solo en este dispositivo." }
+    pt: { marcar_curto: "Marcar", marcar: "Marcar com", tirar: "Tirar cor", titulo: "Minhas marcações", vazio: "Você ainda não marcou nenhum versículo. Toque num versículo, escolha a cor e ele fica marcado neste aparelho.", fechar: "Fechar", remover: "Tirar esta marcação", nota: "Ficam só neste aparelho." },
+    en: { marcar_curto: "Highlight", marcar: "Highlight with", tirar: "Remove color", titulo: "My highlights", vazio: "You have not highlighted any verse yet. Tap a verse, choose a color and it stays highlighted on this device.", fechar: "Close", remover: "Remove this highlight", nota: "Kept only on this device." },
+    es: { marcar_curto: "Marcar", marcar: "Marcar con", tirar: "Quitar color", titulo: "Mis marcas", vazio: "Todavía no marcó ningún versículo. Toque un versículo, elija el color y queda marcado en este dispositivo.", fechar: "Cerrar", remover: "Quitar esta marca", nota: "Se guardan solo en este dispositivo." }
   }[L];
   function ler() { try { return JSON.parse(localStorage.getItem(CH) || "{}") || {}; } catch (e) { return {}; } }
   function gravar(m) { try { localStorage.setItem(CH, JSON.stringify(m)); } catch (e) {} }
@@ -56,7 +56,17 @@
     var tira = document.createElement("button"); tira.type = "button"; tira.className = "tirar"; tira.textContent = T.tirar;
     tira.addEventListener("click", function () { aplicar(0); });
     g.appendChild(tira);
-    barra.insertBefore(g, barra.firstChild);
+    if (window.CronicasBarra) {
+      // 11/12/2026 (F1.10 B): as cores só abrem quando se toca em Marcar (ícone com o nome na dica)
+      g.id = "cores-marca"; g.hidden = true;
+      var mb = window.CronicasBarra.botao("marcar", T.marcar_curto);
+      mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-controls", "cores-marca");
+      mb.addEventListener("click", function () { var a = mb.getAttribute("aria-expanded") !== "true"; mb.setAttribute("aria-expanded", a); g.hidden = !a; });
+      window.CronicasBarra.antesDoSeparador(mb);
+      barra.insertBefore(g, barra.querySelector(".bv-linha"));
+      // a barra fecha (seleção vazia) → as cores fecham junto
+      new MutationObserver(function () { if (barra.hidden) { mb.setAttribute("aria-expanded", "false"); g.hidden = true; } }).observe(barra, { attributes: true, attributeFilter: ["hidden"] });
+    } else barra.insertBefore(g, barra.firstChild);
   }
 
   // ---------- Minhas marcações ----------
