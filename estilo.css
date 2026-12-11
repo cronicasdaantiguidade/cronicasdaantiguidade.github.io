@@ -149,6 +149,8 @@ body.inicio .hero{padding-block:clamp(4px,1.2vh,18px)}
 body.inicio h1{font-size:clamp(2.2rem,min(4.4vw,7vh),4.2rem)}
 body.inicio .lista-ep{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+/* F1.11 (11/12/2026): de 1024 a 1279 px os 4 cartões deixavam o título com 36 px e cortado; 3 cartões e miniatura menor, título inteiro, ainda sem rolagem */
+@media (min-width:1024px) and (max-width:1279px) and (min-height:560px){body.inicio .lista-ep{grid-template-columns:repeat(3,minmax(0,1fr))}body.inicio .lista-ep>li:nth-child(n+4){display:none}body.inicio .capa{height:clamp(56px,8vh,80px)}}
 @media (min-width:1024px) and (max-height:820px){body.inicio .pilar p{display:none}}
 @media (min-width:1024px) and (max-height:640px){body.inicio .pilares{display:none}}
 
