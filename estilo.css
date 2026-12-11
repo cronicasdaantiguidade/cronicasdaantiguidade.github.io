@@ -283,3 +283,91 @@ header.top .idiomas a::after{inset:-12px -8px}
 /* v1.4 · 09/12/2026 · revisão do site (ADA): endereço longo (creativecommons.org/…) alargava a coluna dos Termos a 360 px; agora quebra na linha */
 .doc{grid-template-columns:minmax(0,1fr)}
 .doc a{overflow-wrap:anywhere}
+/* v1.5 · 10/12/2026 · F1 do site (ADA) ------------------------------------------------------------------------------
+   F1.3 cabeçalho: idioma (seletor único) e tema (um ícone) sempre no canto superior direito, em todas as larguras.
+   Celular e tablet: marca | controles na 1ª linha, menu na 2ª. Notebook largo: marca | menu | controles numa linha. */
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"marca ctrl" "menu menu";align-items:center;gap:12px 20px}
+header.top .marca{grid-area:marca;min-width:0}
+header.top .menu{grid-area:menu}
+header.top .ctrl{grid-area:ctrl;display:flex;align-items:center;gap:8px;justify-self:end}
+@media (min-width:1240px){header.top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"marca menu ctrl";column-gap:28px}header.top .menu{justify-content:flex-end}}
+@media (max-width:560px){.marca{font-size:1.25rem;gap:.5rem}.marca .simbolo{width:2.2rem;height:2.2rem}header.top{column-gap:10px}}
+.idioma{position:relative}
+.idioma summary{list-style:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px 0 12px;border:1px solid var(--line);border-radius:999px;font:700 .8rem/1 var(--texto);letter-spacing:.08em;color:var(--ink2);cursor:pointer;user-select:none}
+.idioma summary::-webkit-details-marker{display:none}
+.idioma summary::marker{content:""}
+.idioma summary:hover,.idioma[open] summary{border-color:var(--terra);color:var(--terra)}
+.idioma .seta{width:11px;height:11px;transition:transform .15s}
+.idioma[open] .seta{transform:rotate(180deg)}
+.idioma ul{position:absolute;right:0;top:calc(100% + 6px);z-index:40;margin:0;padding:6px;list-style:none;display:grid;gap:2px;min-width:10rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:8px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5)}
+.idioma li a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.idioma li a b{font:700 .78rem/1 var(--texto);letter-spacing:.08em;color:var(--terra);min-width:1.7em}
+.idioma li a:hover,.idioma li a:focus-visible{background:var(--panel2)}
+.tema{width:36px;height:34px;padding:0;display:inline-grid;place-items:center;color:var(--ink2)}
+.tema:hover{border-color:var(--terra);color:var(--terra)}
+.tema svg{width:18px;height:18px;display:block}
+.tema .lua{display:none}
+:root[data-theme="dark"] .tema .sol{display:none}
+:root[data-theme="dark"] .tema .lua{display:block}
+@media (pointer:coarse){.idioma summary{position:relative}.idioma summary::after{content:"";position:absolute;inset:-5px -2px}.tema::after{inset:-5px -4px}}
+
+/* F1.1 Sobre: o Cronista volta à direita do texto no notebook (a regra .doc da v1.4 desfazia as 2 colunas). No celular e no tablet em pé, fica no fim. */
+@media (min-width:960px){
+  .doc.sobre{grid-template-columns:minmax(0,52rem) minmax(300px,46rem);justify-content:space-between;column-gap:clamp(40px,5vw,96px);align-items:start}
+  .sobre-lado{position:sticky;top:24px}
+  .cronista-lado img{max-height:calc(100vh - 360px);min-height:220px}
+}
+@media (min-width:960px) and (max-height:640px){.sobre-lado{position:static}}
+
+/* F1.7 número do versículo preso à 1ª palavra (o biblia.js usa espaço que não quebra) */
+.texto .verso sup{margin-right:.08em}
+
+/* F1.5 aviso "instale o app" (só no navegador do celular; posição fixa: não empurra nada) */
+.aviso-app{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--terra);border-radius:10px;padding:10px 8px 10px 12px;box-shadow:0 14px 34px -16px rgba(0,0,0,.55);font-size:.9rem;line-height:1.4;color:var(--ink2)}
+.aviso-app img{width:36px;height:36px;border-radius:8px;flex:none}
+.aviso-app p{flex:1;min-width:0}
+.aviso-app button{font:700 .92rem/1 var(--texto);border-radius:6px;cursor:pointer;flex:none}
+.aviso-app .instalar{background:var(--indigo);color:var(--sobre);border:1px solid var(--indigo);padding:10px 14px;min-height:40px}
+.aviso-app .fechar{background:transparent;border:0;color:var(--ink3);font-size:1.5rem;width:40px;height:40px}
+
+/* F1.6 só no app: marcações em 6 cores da paleta do canal, botão "Minhas marcações" e a lista */
+.so-app{display:none!important}
+.app .so-app{display:grid!important}
+:root{--m1:#b8432c;--m2:#c9952a;--m3:#7f8f3a;--m4:#3d86a6;--m5:#3b4c8f;--m6:#8a4a86}
+:root[data-theme="dark"]{--m1:#e07a5c;--m2:#e2b54e;--m3:#b2c266;--m4:#78c0dc;--m5:#9fb0ea;--m6:#cf93c9}
+.texto .verso[data-cor]:not(.sel){border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.texto .verso[data-cor="1"]:not(.sel){background:color-mix(in srgb,var(--m1) 24%,transparent)}
+.texto .verso[data-cor="2"]:not(.sel){background:color-mix(in srgb,var(--m2) 30%,transparent)}
+.texto .verso[data-cor="3"]:not(.sel){background:color-mix(in srgb,var(--m3) 26%,transparent)}
+.texto .verso[data-cor="4"]:not(.sel){background:color-mix(in srgb,var(--m4) 24%,transparent)}
+.texto .verso[data-cor="5"]:not(.sel){background:color-mix(in srgb,var(--m5) 22%,transparent)}
+.texto .verso[data-cor="6"]:not(.sel){background:color-mix(in srgb,var(--m6) 24%,transparent)}
+.cores-marca{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cores-marca .cor{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line)}
+.cores-marca .cor:hover{box-shadow:0 0 0 2px var(--ink2)}
+.cores-marca .cor[data-cor="1"]{background:var(--m1)}.cores-marca .cor[data-cor="2"]{background:var(--m2)}.cores-marca .cor[data-cor="3"]{background:var(--m3)}
+.cores-marca .cor[data-cor="4"]{background:var(--m4)}.cores-marca .cor[data-cor="5"]{background:var(--m5)}.cores-marca .cor[data-cor="6"]{background:var(--m6)}
+.cores-marca .tirar{background:transparent;color:var(--ink2)}
+dialog.lista-marcas{width:min(42rem,calc(100vw - 24px));max-height:min(80vh,44rem);padding:0;border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:12px;background:var(--panel);color:var(--ink);box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+dialog.lista-marcas::backdrop{background:rgba(20,14,8,.45)}
+.lm-topo{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 8px 20px;background:var(--panel)}
+.lm-topo h2{margin:0;font-size:1.6rem;color:var(--indigo)}
+.lista-marcas button{font:inherit;cursor:pointer;background:transparent;border:0;color:var(--ink3);font-size:1.5rem;width:44px;height:44px;border-radius:6px}
+.lista-marcas button:hover{color:var(--terra)}
+.lm-nota{padding:0 20px 8px;font-size:.85rem;color:var(--ink3)}
+.lm-vazio{padding:8px 20px 24px;color:var(--ink2)}
+.lista-marcas ul{list-style:none;margin:0;padding:0 8px 14px;display:grid;gap:4px}
+.lista-marcas li{display:flex;align-items:center;gap:4px;border-left:6px solid var(--line);border-radius:6px;background:var(--paper)}
+.lista-marcas li[data-cor="1"]{border-left-color:var(--m1)}.lista-marcas li[data-cor="2"]{border-left-color:var(--m2)}.lista-marcas li[data-cor="3"]{border-left-color:var(--m3)}
+.lista-marcas li[data-cor="4"]{border-left-color:var(--m4)}.lista-marcas li[data-cor="5"]{border-left-color:var(--m5)}.lista-marcas li[data-cor="6"]{border-left-color:var(--m6)}
+.lista-marcas li a{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 12px;color:var(--ink);text-decoration:none}
+.lista-marcas li a b{font:400 1.15rem/1.2 var(--pena);color:var(--indigo)}
+.lista-marcas .lm-cor{align-self:center;font:700 .68rem/1 var(--texto);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+.lista-marcas .lm-txt{grid-column:1/-1;font-size:.92rem;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lista-marcas li a:hover b{color:var(--terra)}
+/* F1.8 · CLS da Bíblia no computador (0,147 no PageSpeed de 10/12): o <main> do leitor, numa coluna flex com margin auto,
+   encolhia até o conteúdo e alargava quando o texto chegava. Agora ocupa a largura desde o 1º desenho. */
+.leitor{width:100%}
+/* a letra padrão do leitor (biblia.js letraPadrao) já vale no 1º desenho: a coluna do texto não muda de largura quando o JS roda */
+@media (min-width:1280px){:root{--letra-biblia:1.25rem}}
+@media (min-width:1600px){:root{--letra-biblia:1.35rem}}

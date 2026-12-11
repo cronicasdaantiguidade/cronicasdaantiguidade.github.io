@@ -1,32 +1,54 @@
-/* Claro e escuro do site: abre no claro (design principal) até a pessoa escolher o escuro; a escolha fica guardada neste navegador. */
+/* tema.js · v1.2 · 10/12/2026 (F1.3, F1.5, F1.6)
+   Claro e escuro: abre no claro (design principal) até a pessoa escolher o escuro; a escolha fica guardada neste navegador.
+   Um ícone só: mostra o fundo atual (sol = claro, lua = escuro) e troca num clique. A troca do ícone é pelo CSS ([data-theme]).
+   Idioma: <details class="idioma"> fecha no Esc e no clique fora.
+   App: marca <html class="app"> quando o site roda instalado (antes do 1º desenho: o que é só do app não mexe no layout);
+   no celular pelo navegador guarda o pedido de instalação do Android e baixa o app.js depois da carga (aviso discreto). */
 (function () {
   var raiz = document.documentElement, chave = "cronicas-tema";
   var ROT = { pt: ["Mudar para o fundo claro", "Mudar para o fundo escuro"], en: ["Switch to the light background", "Switch to the dark background"], es: ["Cambiar al fondo claro", "Cambiar al fondo oscuro"] };
   function salvo() { try { return localStorage.getItem(chave); } catch (e) { return null; } }
-  function atual() { return raiz.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
-  // 08/12/2026 (Paulo): o claro e o design principal; o escuro so quando a pessoa escolhe.
-  var s = salvo(); raiz.setAttribute("data-theme", s === "dark" ? "dark" : "light");
+  function atual() { return raiz.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  // 08/12/2026 (Paulo): o claro é o design principal; o escuro só quando a pessoa escolhe.
+  raiz.setAttribute("data-theme", salvo() === "dark" ? "dark" : "light");
+
+  // ---------- app instalado × navegador ----------
+  var local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  if (local && /[?&]tema=escuro/.test(location.search)) raiz.setAttribute("data-theme", "dark");   // conferência local (capturas)
+  var noApp = (local && /[?&]app=teste/.test(location.search)) || (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  if (noApp) raiz.classList.add("app");
+  var celular = !noApp && ((local && /[?&]aviso=teste/.test(location.search)) ||
+    (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600));
+  if (celular) addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); window.cronicasPedidoInstalar = ev; });
+  if (noApp || celular) addEventListener("load", function () {
+    var s = document.createElement("script"); s.src = (raiz.getAttribute("data-base") || "") + "app.js"; s.async = true; document.head.appendChild(s);
+  });
+
   function pinta() {
     var b = document.querySelector(".tema"); if (!b) return;
-    var escuro = atual() === "dark";
-    b.querySelector(".sol").className = "sol" + (escuro ? "" : " on");
-    b.querySelector(".lua").className = "lua" + (escuro ? " on" : "");
-    var r = ROT[raiz.getAttribute("data-lingua")] || ROT.pt;
-    b.setAttribute("aria-label", escuro ? r[0] : r[1]);
+    var r = ROT[raiz.getAttribute("data-lingua")] || ROT.pt, escuro = atual() === "dark";
+    b.setAttribute("aria-label", escuro ? r[0] : r[1]); b.title = escuro ? r[0] : r[1];
   }
   document.addEventListener("DOMContentLoaded", function () {
-    var b = document.querySelector(".tema"); if (!b) return;
-    pinta();
-    b.addEventListener("click", function () {
-      var novo = atual() === "dark" ? "light" : "dark";
-      raiz.setAttribute("data-theme", novo);
-      try { localStorage.setItem(chave, novo); } catch (e) {}
+    var b = document.querySelector(".tema");
+    if (b) {
       pinta();
-    });
+      b.addEventListener("click", function () {
+        var novo = atual() === "dark" ? "light" : "dark";
+        raiz.setAttribute("data-theme", novo);
+        try { localStorage.setItem(chave, novo); } catch (e) {}
+        pinta();
+      });
+    }
+    var idi = document.querySelector("details.idioma");
+    if (idi) {
+      document.addEventListener("click", function (ev) { if (idi.open && !idi.contains(ev.target)) idi.open = false; });
+      idi.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && idi.open) { idi.open = false; idi.querySelector("summary").focus(); } });
+    }
   });
 })();
 /* v1.1 · 09/12/2026 · o clique do mouse não deixa o botão em foco (sem o destaque do Chrome); o teclado segue igual */
 document.addEventListener("mousedown", function (ev) {
-  var b = ev.target.closest && ev.target.closest("button, a[href]");
+  var b = ev.target.closest && ev.target.closest("button, a[href], summary");
   if (b && !b.matches("input, select, textarea")) ev.preventDefault();
 }, true);

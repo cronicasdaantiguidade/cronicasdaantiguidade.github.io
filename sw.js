@@ -1,8 +1,8 @@
 /* sw.js · Crônicas como app (PWA) · ADA, 09/12/2026
    Regra: com internet, tudo vem da rede (o site nunca fica velho); a cópia guardada só serve sem internet.
    Áudio (.mp3) e pedidos com Range não são guardados (pesados; o tocador pede pedaços). */
-var CACHE = "cronicas-v1";
-var BASICO = ["./", "biblia.html", "agenda.html", "estilo.css", "tema.js", "biblia.js", "audio.js",
+var CACHE = "cronicas-v2"; // v2 · 10/12/2026: cabeçalho novo, app.js e marcas.js (F1)
+var BASICO = ["./", "biblia.html", "agenda.html", "estilo.css", "tema.js", "biblia.js", "audio.js", "app.js", "marcas.js",
   "fontes/sourcesans3.woff2", "fontes/imfell.woff2", "fontes/imfell-sc.woff2", "favicon.svg", "icone-192.png"];
 self.addEventListener("install", function (ev) {
   ev.waitUntil(caches.open(CACHE).then(function (c) { return Promise.all(BASICO.map(function (u) { return c.add(u).catch(function () {}); })); }).then(function () { return self.skipWaiting(); }));

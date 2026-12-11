@@ -1,4 +1,4 @@
-/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
+/* Leitor da Bíblia · Crônicas da Antiguidade Sagrada · v1.2 (10/12/2026: número do versículo preso à 1ª palavra; marcas.js só no app) · v1.1 (08/12/2026: rótulos no idioma da página; Bíblia padrão = idioma da página)
    Dados: biblia/<pt|en|es>/indice.json e biblia/<lingua>/<COD>/<cap>.json (um arquivo por capítulo, 08/12/2026), carregados sob demanda.
    O livro inteiro segue em biblia/<lingua>/<COD>.json (fonte dos capítulos; o leitor não baixa).
    Endereço: biblia.html#pt/gen/1 (ou #pt/gen/1/16 para marcar o versículo; #pt+en/... para lado a lado). */
@@ -38,7 +38,13 @@
     if (window.CronicasAudio) return window.CronicasAudio.preparar(o);
     var s = document.createElement("script"); s.src = BASE + "audio.js"; s.onload = function () { window.CronicasAudio.preparar(o); }; document.head.appendChild(s);
   }
-  window.CronicasBiblia = { selecionados: function () { return numeros(); } };
+  window.CronicasBiblia = { selecionados: function () { return numeros(); },
+    // 10/12/2026 (F1.6) para o marcas.js: onde está, limpar a seleção, nome do livro e o texto do versículo
+    estado: function () { return { l: estado.l, l2: estado.l2, cod: estado.cod, c: estado.c }; },
+    limpar: function () { numeros().forEach(alternar); },
+    nomeLivro: function (l, cod) { var i = indices[l] && infoLivro(l, cod); return i ? i.b.nome : cod; },
+    textoDe: function (n) { var d = livros[estado.l + "/" + estado.cod + "/" + estado.c], cap = d && capDe(d, estado.c), t = "";
+      if (cap) cap.v.forEach(function (par) { if (par[0] === n) t = textoVerso(estado.l, n, par[1]); }); return t; } };
   function pegar(url) {
     return fetch(url, { cache: "default" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
   }
@@ -138,7 +144,8 @@
   function versoEl(l, par) {
     var s = document.createElement("span"); s.className = "verso"; s.id = (l === estado.l ? "v" : "v2-") + par[0]; s.setAttribute("lang", l);
     var n = document.createElement("sup"); n.textContent = par[0];
-    s.appendChild(n); s.appendChild(document.createTextNode(" " + textoVerso(l, par[0], par[1]) + " "));
+    // 10/12/2026 (F1.7): espaço que não quebra entre o número e a 1ª palavra: o número nunca fica sozinho no fim da linha
+    s.appendChild(n); s.appendChild(document.createTextNode("\u00a0" + textoVerso(l, par[0], par[1]) + " "));
     return s;
   }
   function desenhar() {
@@ -187,6 +194,8 @@
       sv.value = marc.length === 1 ? String(marc[0]) : "";
       sel = {}; barra();
       if (AUDIO_LIGADO) audio({ l: l, cod: cod, c: cap.c, n: cap.v[cap.v.length - 1][0], ui: UI });
+      // 10/12/2026 (F1.6): aviso para o marcas.js (só no app) pintar as marcações e guardar onde a pessoa parou
+      try { document.dispatchEvent(new CustomEvent("cronicas:capitulo", { detail: { l: l, l2: l2, cod: cod, c: cap.c } })); } catch (e) {}
     }).catch(function () { alvo.textContent = ""; var p = document.createElement("p"); p.className = "aviso"; p.textContent = TXT[UI].erro; alvo.appendChild(p); });
   }
   function vizinho(info, passo) {
@@ -235,7 +244,7 @@
     if (location.hash !== h) history.replaceState(null, "", h);
     // 09/12/2026 (ADA, revisão noturna): o PT · EN · ES do topo leva a mesma passagem, no idioma escolhido
     var resto = "/" + estado.cod.toLowerCase() + "/" + estado.c + (estado.v ? "/" + estado.v : "");
-    [].forEach.call(document.querySelectorAll(".idiomas a[hreflang]"), function (a) {
+    [].forEach.call(document.querySelectorAll(".idioma a[hreflang]"), function (a) {
       var x = a.getAttribute("hreflang").slice(0, 2);
       if (LINGUAS.indexOf(x) >= 0) a.setAttribute("href", a.getAttribute("href").split("#")[0] + "#" + x + resto);
     });
@@ -331,6 +340,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     letra(0); montarBarra();
+    if (RAIZ.classList.contains("app")) { var mj = document.createElement("script"); mj.src = BASE + "marcas.js"; mj.async = true; document.head.appendChild(mj); }
     $("texto").addEventListener("click", function (ev) {
       if (window.getSelection && String(window.getSelection()).length > 1) return; // quem arrasta para copiar não marca
       var v = ev.target.closest(".verso"); if (!v) return;
