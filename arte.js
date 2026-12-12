@@ -185,6 +185,12 @@
       topo.appendChild(outras); topo.appendChild(fechar); dlg.appendChild(topo);
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); limparSelecao(); });
       dlg.addEventListener("close", limparSelecao);
+      /* 12/12 (S05): o foco ao abrir cai num ponto invisível (0 × 0), não no botão "Português": o destaque de foco
+         do Chrome (acessibilidade) não desenha mais o retângulo na tela. Tab continua indo aos botões. */
+      var ancora = document.createElement("span");
+      ancora.setAttribute("tabindex", "-1"); ancora.setAttribute("autofocus", "");
+      ancora.style.cssText = "position:absolute;width:0;height:0;overflow:hidden;outline:none";
+      dlg.insertBefore(ancora, dlg.firstChild);
       document.body.appendChild(dlg);
     }
     usadas = {};
