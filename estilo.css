@@ -434,3 +434,10 @@ html.teclado :is(a,button,summary,select,input,textarea,[tabindex]):focus-visibl
 .regras .btn-ic{display:inline-flex;align-items:center;gap:10px;color:var(--sobre);text-decoration:none;overflow-wrap:normal}
 .regras .btn-ic svg{width:20px;height:20px;flex:none}
 @media (max-width:720px){.regras-itens{grid-template-columns:minmax(0,1fr)}}
+
+/* DM-02 (12/12/2026): botão discreto "Instalar o app" no rodapé, com a cor do rodapé; some no app instalado */
+.instalar-pe{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:.85rem}
+.instalar-pe button{font:inherit;background:none;border:0;padding:0;color:var(--ink3);cursor:pointer}
+.instalar-pe button::before{content:"↓ ";color:var(--terra)}
+.instalar-pe button:hover{color:var(--terra)}
+.instalar-dica{color:var(--ink3)}

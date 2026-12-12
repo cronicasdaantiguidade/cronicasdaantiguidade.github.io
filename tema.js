@@ -1,4 +1,4 @@
-/* tema.js · v1.2 · 10/12/2026 (F1.3, F1.5, F1.6)
+/* tema.js · v1.3 · 12/12/2026 (F1.3, F1.5, F1.6; DM-02: botão discreto "Instalar o app" no rodapé)
    Claro e escuro: abre no claro (design principal) até a pessoa escolher o escuro; a escolha fica guardada neste navegador.
    Um ícone só: mostra o fundo atual (sol = claro, lua = escuro) e troca num clique. A troca do ícone é pelo CSS ([data-theme]).
    Idioma: <details class="idioma"> fecha no Esc e no clique fora.
@@ -19,7 +19,26 @@
   if (noApp) raiz.classList.add("app");
   var celular = !noApp && ((local && /[?&]aviso=teste/.test(location.search)) ||
     (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600));
-  if (celular) addEventListener("beforeinstallprompt", function (ev) { ev.preventDefault(); window.cronicasPedidoInstalar = ev; });
+  // 12/12/2026 (DM-02, Paulo): o pedido de instalação fica guardado em qualquer aparelho, para o botão discreto do rodapé
+  addEventListener("beforeinstallprompt", function (ev) { if (celular) ev.preventDefault(); window.cronicasPedidoInstalar = ev; });
+  if (!noApp) addEventListener("DOMContentLoaded", function () {
+    var pe = document.querySelector("footer"); if (!pe) return;
+    var L = raiz.getAttribute("data-lingua") || "pt";
+    var TX = { pt: ["Instalar o app", "No Chrome ou no Edge: menu ⋮ › Transmitir, salvar e compartilhar › Instalar. No iPhone: Compartilhar › Adicionar à Tela de Início."],
+               en: ["Install the app", "In Chrome or Edge: menu ⋮ › Cast, save and share › Install. On iPhone: Share › Add to Home Screen."],
+               es: ["Instalar la app", "En Chrome o Edge: menú ⋮ › Enviar, guardar y compartir › Instalar. En iPhone: Compartir › Añadir a pantalla de inicio."] }[L] || null;
+    if (!TX) return;
+    var cx = document.createElement("span"); cx.className = "instalar-pe";
+    var b = document.createElement("button"); b.type = "button"; b.textContent = TX[0];
+    var d = document.createElement("span"); d.className = "instalar-dica"; d.hidden = true; d.textContent = TX[1];
+    b.addEventListener("click", function () {
+      var ev = window.cronicasPedidoInstalar;
+      if (ev) { ev.prompt(); window.cronicasPedidoInstalar = null; if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "app-rodape-instalar", title: "Rodapé: clicou em Instalar", event: true }); return; }
+      d.hidden = !d.hidden;
+    });
+    addEventListener("appinstalled", function () { cx.remove(); });
+    cx.appendChild(b); cx.appendChild(d); pe.appendChild(cx);
+  });
   if (noApp || celular) addEventListener("load", function () {
     var s = document.createElement("script"); s.src = (raiz.getAttribute("data-base") || "") + "app.js"; s.async = true; document.head.appendChild(s);
   });
