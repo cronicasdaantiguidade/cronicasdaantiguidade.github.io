@@ -435,12 +435,24 @@ html.teclado :is(a,button,summary,select,input,textarea,[tabindex]):focus-visibl
 .regras .btn-ic svg{width:20px;height:20px;flex:none}
 @media (max-width:720px){.regras-itens{grid-template-columns:minmax(0,1fr)}}
 
-/* DM-02 (12/12/2026): botão discreto "Instalar o app" no rodapé, com a cor do rodapé; some no app instalado */
-.instalar-pe{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:.85rem}
-.instalar-pe button{font:inherit;background:none;border:0;padding:0;color:var(--ink3);cursor:pointer}
-.instalar-pe button::before{content:"↓ ";color:var(--terra)}
-.instalar-pe button:hover{color:var(--terra)}
-.instalar-dica{color:var(--ink3)}
+/* DM-02 G04 (Paulo, 12/12/2026 ~19:10): o ícone "Instalar o app" no topo, à esquerda do PT, no mesmo desenho do botão de
+   fundo (contorno redondo, traço); só o ícone, sem palavra; some no app instalado e quando o navegador não oferece instalar.
+   No celular os 3 do topo ficam um pouco menores e o PT só com as letras, para caber em 375 px sem apertar o nome do canal. */
+.baixar-cx{position:relative;display:inline-flex}
+.baixar-cx:has(> .baixar-app[hidden]){display:none}
+.baixar-app{width:36px;height:34px;padding:0;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink2);cursor:pointer;font:inherit}
+.baixar-app:hover{border-color:var(--terra);color:var(--terra)}
+.baixar-app svg{width:18px;height:18px;display:block}
+.baixar-dica{position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:max-content;max-width:min(17rem,calc(100vw - 24px));padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--terra);border-radius:8px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);color:var(--ink);font-size:.9rem;line-height:1.4}
+.baixar-dica[hidden]{display:none}
+@media (pointer:coarse){.baixar-app{position:relative}.baixar-app::after{content:"";position:absolute;inset:-5px -4px}}
+@media (max-width:560px){
+header.top .ctrl{gap:4px}
+.baixar-app,.tema{width:30px;height:30px}
+.baixar-app svg,.tema svg{width:16px;height:16px}
+.idioma summary{height:30px;padding:0 7px}
+.idioma .seta{display:none}
+}
 /* v1.7 · 12/12/2026 · revisão final (ADA): nada com cara de link (sem azul nem sublinhado em nenhuma página, em nenhum tema);
    o link no meio do texto fica na cor terra e em seminegrito; algarismos alinhados em todo o site; selo SHORT no alto da capa. */
 a{color:inherit;text-decoration:none}

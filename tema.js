@@ -1,4 +1,4 @@
-/* tema.js · v1.3 · 12/12/2026 (F1.3, F1.5, F1.6; DM-02: botão discreto "Instalar o app" no rodapé)
+/* tema.js · v1.4 · 12/12/2026 (F1.3, F1.5, F1.6; DM-02 G04: o ícone "Instalar o app" saiu do rodapé e foi para o topo, junto do PT)
    Claro e escuro: abre no claro (design principal) até a pessoa escolher o escuro; a escolha fica guardada neste navegador.
    Um ícone só: mostra o fundo atual (sol = claro, lua = escuro) e troca num clique. A troca do ícone é pelo CSS ([data-theme]).
    Idioma: <details class="idioma"> fecha no Esc e no clique fora.
@@ -19,25 +19,40 @@
   if (noApp) raiz.classList.add("app");
   var celular = !noApp && ((local && /[?&]aviso=teste/.test(location.search)) ||
     (window.matchMedia && matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600));
-  // 12/12/2026 (DM-02, Paulo): o pedido de instalação fica guardado em qualquer aparelho, para o botão discreto do rodapé
-  addEventListener("beforeinstallprompt", function (ev) { if (celular) ev.preventDefault(); window.cronicasPedidoInstalar = ev; });
+  // 12/12/2026 ~19:10 (DM-02 G04, Paulo reprovou no rodapé): o ícone "Instalar o app" fica no topo, à esquerda do PT,
+  // só o desenho (celular com a seta entrando), sem palavra. Aparece só quando dá para instalar: com o pedido de
+  // instalação do navegador (Chrome, Edge, Android) ou no iPhone/iPad pelo navegador (o clique explica o caminho).
+  // No app instalado e no navegador sem o pedido, não aparece. Teste local: ?instalar=teste (e &ios=teste).
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) || (local && /[?&]ios=teste/.test(location.search));
+  var testeInst = local && /[?&]instalar=teste/.test(location.search);
+  addEventListener("beforeinstallprompt", function (ev) { if (celular) ev.preventDefault(); window.cronicasPedidoInstalar = ev; var b = document.querySelector(".baixar-app"); if (b) b.hidden = false; });
   if (!noApp) addEventListener("DOMContentLoaded", function () {
-    var pe = document.querySelector("footer"); if (!pe) return;
+    var ctrl = document.querySelector("header.top .ctrl"); if (!ctrl) return;
     var L = raiz.getAttribute("data-lingua") || "pt";
-    var TX = { pt: ["Instalar o app", "No Chrome ou no Edge: menu ⋮ › Transmitir, salvar e compartilhar › Instalar. No iPhone: Compartilhar › Adicionar à Tela de Início."],
-               en: ["Install the app", "In Chrome or Edge: menu ⋮ › Cast, save and share › Install. On iPhone: Share › Add to Home Screen."],
-               es: ["Instalar la app", "En Chrome o Edge: menú ⋮ › Enviar, guardar y compartir › Instalar. En iPhone: Compartir › Añadir a pantalla de inicio."] }[L] || null;
+    var TX = { pt: ["Instalar o app", "No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”."],
+               en: ["Install the app", "On iPhone: tap Share, then “Add to Home Screen”."],
+               es: ["Instalar la app", "En iPhone: toque Compartir y luego “Agregar a pantalla de inicio”."] }[L] || null;
     if (!TX) return;
-    var cx = document.createElement("span"); cx.className = "instalar-pe";
-    var b = document.createElement("button"); b.type = "button"; b.textContent = TX[0];
-    var d = document.createElement("span"); d.className = "instalar-dica"; d.hidden = true; d.textContent = TX[1];
-    b.addEventListener("click", function () {
+    var b = document.createElement("button"); b.type = "button"; b.className = "baixar-app";
+    b.setAttribute("aria-label", TX[0]); b.title = TX[0];
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 19h3"/><path d="M12 6v8"/><path d="m8.8 11 3.2 3.2 3.2-3.2"/></svg>';
+    b.hidden = !(window.cronicasPedidoInstalar || ios || testeInst);
+    var d = document.createElement("span"); d.className = "baixar-dica"; d.hidden = true; d.setAttribute("role", "status"); d.textContent = TX[1];
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
       var ev = window.cronicasPedidoInstalar;
-      if (ev) { ev.prompt(); window.cronicasPedidoInstalar = null; if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "app-rodape-instalar", title: "Rodapé: clicou em Instalar", event: true }); return; }
+      if (ev) {
+        ev.prompt(); window.cronicasPedidoInstalar = null; b.hidden = true;
+        if (window.goatcounter && goatcounter.count) goatcounter.count({ path: "app-topo-instalar", title: "Topo: clicou em Instalar", event: true });
+        return;
+      }
       d.hidden = !d.hidden;
     });
-    addEventListener("appinstalled", function () { cx.remove(); });
-    cx.appendChild(b); cx.appendChild(d); pe.appendChild(cx);
+    document.addEventListener("click", function (e) { if (!d.hidden && !d.contains(e.target)) d.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") d.hidden = true; });
+    addEventListener("appinstalled", function () { b.remove(); d.remove(); });
+    var cx = document.createElement("span"); cx.className = "baixar-cx"; cx.appendChild(b); cx.appendChild(d);
+    ctrl.insertBefore(cx, ctrl.firstChild);
   });
   if (noApp || celular) addEventListener("load", function () {
     var s = document.createElement("script"); s.src = (raiz.getAttribute("data-base") || "") + "app.js"; s.async = true; document.head.appendChild(s);
