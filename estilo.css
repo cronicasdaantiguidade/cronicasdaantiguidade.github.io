@@ -464,3 +464,8 @@ footer a,a.todos,.ver-agenda,.versiculo cite a{text-decoration:none}
 .texto .verso.sel{text-decoration:none;background:color-mix(in srgb,var(--terra) 14%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--terra) 14%,transparent)}
 body,input,select,button{font-variant-numeric:lining-nums}
 .capa .tipo{top:4px;bottom:auto}
+/* v1.8 · 12/12/2026 (Paulo): o botão segue o design em toda página (PT, EN, ES): no claro, azul com letra branca;
+   no escuro, claro com letra preta (--indigo/--sobre). A regra de link de .doc/main p/main li não pinta mais o
+   texto do botão (foi o defeito da agenda). Teste: codice/testes/test_site_botao.py */
+a.btn,.doc a.btn,main p a.btn,main li a.btn,.creditos a.btn,button.btn{background:var(--indigo);color:var(--sobre);font-weight:700;text-decoration:none}
+a.btn:hover,.doc a.btn:hover,main p a.btn:hover,main li a.btn:hover,button.btn:hover{background:var(--terra);color:var(--sobre);text-decoration:none;filter:none}
