@@ -1,10 +1,10 @@
 {
- "gerado_em": "2026-12-13 09:53",
+ "gerado_em": "2026-12-13 09:56",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
   {
    "codigo": "CAS_SPL_001",
-   "quando": "2026-12-13T12:00:00-03:00",
+   "quando": "2026-12-14T17:00:00-03:00",
    "nome": {
     "pt": "Site oficial",
     "en": "",
