@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-13 10:13",
+ "gerado_em": "2026-12-13 11:10",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
   {
@@ -12,8 +12,8 @@
    },
    "referencia": {
     "pt": "Divulgar",
-    "en": "Divulgar",
-    "es": "Divulgar"
+    "en": "Announcement",
+    "es": "Anuncio"
    },
    "idiomas": [
     "pt"
