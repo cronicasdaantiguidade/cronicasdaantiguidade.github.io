@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-13 09:56",
+ "gerado_em": "2026-12-13 10:13",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
   {
@@ -7,8 +7,8 @@
    "quando": "2026-12-14T17:00:00-03:00",
    "nome": {
     "pt": "Site oficial",
-    "en": "",
-    "es": ""
+    "en": "Site oficial",
+    "es": "Site oficial"
    },
    "referencia": {
     "pt": "Divulgar",
@@ -18,7 +18,11 @@
    "idiomas": [
     "pt"
    ],
-   "prologo": {}
+   "prologo": {},
+   "nome_reserva": [
+    "en",
+    "es"
+   ]
   },
   {
    "codigo": "CAS_PIL_001",
