@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-09 00:07",
+ "gerado_em": "2026-12-13 02:15",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
   {
@@ -25,6 +25,24 @@
     "en": "In the beginning, man had fellowship with God in a garden where everything was given to him. Only one thing was forbidden him. Then a contrary voice speaks in the garden, and one choice changes everything. Genesis 2:4 to 3:10, verse by verse.",
     "es": "En el principio, el hombre tenía comunión con Dios en un huerto donde todo le fue dado. Solo una cosa le fue prohibida. Entonces una voz contraria habla en el huerto, y una decisión lo cambia todo. Génesis 2:4 a 3:10, versículo a versículo."
    }
+  },
+  {
+   "codigo": "CAS_SPL_001",
+   "quando": "2026-12-13T12:00:00-03:00",
+   "nome": {
+    "pt": "Site oficial",
+    "en": "",
+    "es": ""
+   },
+   "referencia": {
+    "pt": "Modelo do canal · Divulgar: o site oficial e o app",
+    "en": "Modelo do canal · Divulgar: o site oficial e o app",
+    "es": "Modelo do canal · Divulgar: o site oficial e o app"
+   },
+   "idiomas": [
+    "pt"
+   ],
+   "prologo": {}
   }
  ]
 }
