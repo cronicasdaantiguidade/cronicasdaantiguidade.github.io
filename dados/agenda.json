@@ -1,29 +1,7 @@
 {
- "gerado_em": "2026-12-13 11:10",
+ "gerado_em": "2026-12-15 08:04",
  "fonte": "02_EPISODIOS/*/estado.json (Fábrica)",
  "itens": [
-  {
-   "codigo": "CAS_SPL_001",
-   "quando": "2026-12-14T17:00:00-03:00",
-   "nome": {
-    "pt": "Site oficial",
-    "en": "Site oficial",
-    "es": "Site oficial"
-   },
-   "referencia": {
-    "pt": "Divulgar",
-    "en": "Announcement",
-    "es": "Anuncio"
-   },
-   "idiomas": [
-    "pt"
-   ],
-   "prologo": {},
-   "nome_reserva": [
-    "en",
-    "es"
-   ]
-  },
   {
    "codigo": "CAS_PIL_001",
    "quando": "2026-12-20T12:00:00-03:00",
