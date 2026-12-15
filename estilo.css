@@ -45,6 +45,8 @@ footer .creditos{flex-basis:100%;font-size:.8rem;line-height:1.4}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .marca .simbolo{width:2.6rem;height:2.6rem;flex:none}
+/* 15/12/2026 (RP-088): a tradução do nome do canal sob a marca, só em EN e ES */
+.marca small{display:block;margin-top:.22em;font:400 .62em/1.2 var(--pena);letter-spacing:.01em;color:var(--ink2)}
 
 /* Página inicial sem rolagem no computador (Paulo, 07/12/2026): tudo cabe numa tela; no celular rola normalmente. */
 @media (min-width:1024px) and (min-height:560px){
