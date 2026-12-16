@@ -11,9 +11,9 @@
   var T = {
     pt: { msg: "Leve o Crônicas para a tela inicial: abre como app, volta ao capítulo onde você parou e guarda suas marcações na Bíblia.",
           ios: "No iPhone: toque em Compartilhar e depois em “Adicionar à Tela de Início”.", inst: "Instalar", fechar: "Fechar o aviso", rot: "Instalar o app" },
-    en: { msg: "Add Crônicas to your home screen: it opens like an app, returns to the chapter where you stopped and keeps your Bible highlights.",
+    en: { msg: "Add Chronicles to your home screen: it opens like an app, returns to the chapter where you stopped and keeps your Bible highlights.",
           ios: "On iPhone: tap Share, then “Add to Home Screen”.", inst: "Install", fechar: "Close this notice", rot: "Install the app" },
-    es: { msg: "Lleve Crônicas a la pantalla de inicio: abre como aplicación, vuelve al capítulo donde se quedó y guarda sus marcas en la Biblia.",
+    es: { msg: "Lleve Crónicas a la pantalla de inicio: abre como aplicación, vuelve al capítulo donde se quedó y guarda sus marcas en la Biblia.",
           ios: "En iPhone: toque Compartir y luego “Agregar a pantalla de inicio”.", inst: "Instalar", fechar: "Cerrar el aviso", rot: "Instalar la aplicación" }
   }[L] || null;
   function ler(k, s) { try { return (s ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } }

@@ -55,7 +55,7 @@
     ctrl.insertBefore(cx, ctrl.firstChild);
   });
   if (noApp || celular) addEventListener("load", function () {
-    var s = document.createElement("script"); s.src = (raiz.getAttribute("data-base") || "") + "app.js"; s.async = true; document.head.appendChild(s);
+    var s = document.createElement("script"); s.src = (raiz.getAttribute("data-base") || "") + (window.cronicasArq ? window.cronicasArq("app.js") : "app.js"); s.async = true; document.head.appendChild(s);
   });
 
   function pinta() {

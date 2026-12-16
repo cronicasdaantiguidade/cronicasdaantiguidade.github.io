@@ -52,9 +52,10 @@
     g.fillStyle = cor; g.textAlign = alinhar || "left"; g.textBaseline = "top";
     f.ls.forEach(function (l, i) { g.fillText(l, x, y + i * f.lh); });
   }
+  var NOME_SITE = { en: "Chronicles of Sacred Antiquity", es: "Crónicas de la Antigüedad Sagrada" }[document.documentElement.getAttribute("data-lingua")] || "Crônicas da Antiguidade Sagrada";  // RP-088
   function rodape(g, x, y, cor, alinhar, versao) {
     g.textAlign = alinhar; g.textBaseline = "alphabetic"; g.fillStyle = cor;
-    g.font = "26px \"IM Fell English SC\", Georgia, serif"; g.fillText("Crônicas da Antiguidade Sagrada", x, y);
+    g.font = "26px \"IM Fell English SC\", Georgia, serif"; g.fillText(NOME_SITE, x, y);
     g.font = "20px \"Source Sans 3\", system-ui, sans-serif"; g.globalAlpha = .8; g.fillText(versao, x, y + 30); g.globalAlpha = 1;
   }
   var FAM = "\"IM Fell English\", Georgia, serif";

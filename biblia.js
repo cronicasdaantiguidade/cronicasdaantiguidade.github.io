@@ -18,8 +18,8 @@
 
   var EXTRA = {
     pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada (acentuação e erros de digitação). Nenhuma palavra foi trocada, tirada ou acrescentada.", lista: "Lista de alterações" },
-    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "Spelling updated by Crônicas da Antiguidade Sagrada (accents and typing errors). No word was changed, removed or added.", lista: "List of changes" },
-    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crônicas da Antiguidade Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", lista: "Lista de cambios" }
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "Spelling updated by Chronicles of Sacred Antiquity (accents and typing errors). No word was changed, removed or added.", lista: "List of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crónicas de la Antigüedad Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", lista: "Lista de cambios" }
   };
   Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
   // NOTA DE ORTOGRAFIA (ligada em 08/12/2026, revisão v1): aparece junto do crédito de cada versão que teve alteração
@@ -27,6 +27,8 @@
   var NOTA_ORTOGRAFIA = { ligada: true, lista: "biblia-alteracoes.html", sem_alteracao: ["KJV"] };
   var sel = {};   // versículos selecionados pelo clique: { 16: true, 17: true }
   var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
+  var NOME_SITE = { pt: "Crônicas da Antiguidade Sagrada", en: "Chronicles of Sacred Antiquity", es: "Crónicas de la Antigüedad Sagrada" };  // RP-088: o nome na língua da página
+  function arq(n) { return BASE + (window.cronicasArq ? window.cronicasArq(n) : n); }  // RP-089: com a versão do conteúdo
   var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
   var $ = function (id) { return document.getElementById(id); };
 
@@ -36,7 +38,7 @@
   var AUDIO_LIGADO = true || (location.hostname === "127.0.0.1" && /[?&]audio=teste/.test(location.search));
   function audio(o) {
     if (window.CronicasAudio) return window.CronicasAudio.preparar(o);
-    var s = document.createElement("script"); s.src = BASE + "audio.js"; s.onload = function () { window.CronicasAudio.preparar(o); }; document.head.appendChild(s);
+    var s = document.createElement("script"); s.src = arq("audio.js"); s.onload = function () { window.CronicasAudio.preparar(o); }; document.head.appendChild(s);
   }
   window.CronicasBiblia = { selecionados: function () { return numeros(); },
     // 10/12/2026 (F1.6) para o marcas.js: onde está, limpar a seleção, nome do livro e o texto do versículo
@@ -158,7 +160,7 @@
       var info = infoLivro(l, cod);
       $("titulo").textContent = info.b.nome + " " + cap.c;
       $("versao-nome").textContent = indices[l].nome + (l2 ? " · " + indices[l2].nome : "");
-      document.title = info.b.nome + " " + cap.c + " · " + NOME_BIBLIA[UI] + " · Crônicas da Antiguidade Sagrada";
+      document.title = info.b.nome + " " + cap.c + " · " + NOME_BIBLIA[UI] + " · " + NOME_SITE[UI];
       alvo.textContent = "";
       alvo.className = "texto" + (l2 ? " duplo" : "");
       if (!l2) {
@@ -345,7 +347,7 @@
     linha.appendChild(botaoAcao("arte", t.arte_curto, "rot", function (x) {     // arte.js só baixa no primeiro clique (performance)
       if (!x) return;
       if (window.CronicasArte) return window.CronicasArte.abrir(x);
-      var s = document.createElement("script"); s.src = BASE + "arte.js"; s.onload = function () { window.CronicasArte.abrir(x); }; document.head.appendChild(s);
+      var s = document.createElement("script"); s.src = arq("arte.js"); s.onload = function () { window.CronicasArte.abrir(x); }; document.head.appendChild(s);
     }));
     linha.appendChild(botaoAcao("whats", t.whats, "rot", function (x) { if (x) window.open("https://wa.me/?text=" + encodeURIComponent(x.texto + "\n" + x.url), "_blank", "noopener"); }));
     linha.appendChild(botaoAcao("email", t.email, "rot", function (x) { if (x) location.href = "mailto:?subject=" + encodeURIComponent(x.ref) + "&body=" + encodeURIComponent(x.texto + "\n\n" + x.url); }));
@@ -387,7 +389,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     letra(0); montarBarra();
-    if (RAIZ.classList.contains("app")) { var mj = document.createElement("script"); mj.src = BASE + "marcas.js"; mj.async = true; document.head.appendChild(mj); }
+    if (RAIZ.classList.contains("app")) { var mj = document.createElement("script"); mj.src = arq("marcas.js"); mj.async = true; document.head.appendChild(mj); }
     $("texto").addEventListener("click", function (ev) {
       if (window.getSelection && String(window.getSelection()).length > 1) return; // quem arrasta para copiar não marca
       var v = ev.target.closest(".verso"); if (!v) return;

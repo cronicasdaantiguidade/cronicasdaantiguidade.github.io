@@ -1,0 +1,31 @@
+{
+  "name": "Chronicles of Sacred Antiquity",
+  "short_name": "Chronicles",
+  "description": "The Bible told and heard: episodes, schedule and the Bible in Portuguese, English and Spanish.",
+  "lang": "en",
+  "start_url": "./en/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5eee1",
+  "theme_color": "#f5eee1",
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
