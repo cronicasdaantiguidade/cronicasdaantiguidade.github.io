@@ -1,4 +1,4 @@
-/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.0 (08/12/2026)
+/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.1 (16/12/2026, DM-09: regras P6 e P7, dados com versão) · v1.0 (08/12/2026)
    Dados: biblia/alteracoes/<SIGLA>.json = {versao, total, versiculos, regras:{P1:{n,descricao}}, lista:[[cod,cap,vers,antes,depois,regra]]}
    Endereço: biblia-alteracoes.html#RV1909 abre já na versão. */
 (function () {
@@ -14,12 +14,13 @@
     es: { todos: "Todos los libros", todas: "Todas las reglas", n: "{n} de {t} cambios", nada: "Ningún cambio con ese filtro.", sem: "Sin cambios: la revisión no encontró ningún error de ortografía en esta versión.", mais: "Mostrar más", erro: "No pude abrir la lista ahora. Revise la conexión e intente de nuevo.", vers: "{v} versículos cambiados, {t} cambios" }
   };
   var REGRAS = {
-    en: { P1: "space before punctuation removed", P2: "missing space after punctuation added", P3: "loose hyphen joined (pronoun or compound word)", P4: "punctuation doubled by a typing error", P5: "obvious typing error in one word (letter swapped, missing or extra; words run together)", R1: "the preposition and conjunctions á, é, ó, ú become a, e, o, u (current RAE rule)", R2: "fué, fuí, dió, vió, ví, dí, tí, pié, piés become fue, fui, dio, vio, vi, di, ti, pie, pies", R3: "the first word of the chapter, printed in capitals, goes to normal case" },
-    es: { P1: "se quitó el espacio antes de la puntuación", P2: "se añadió el espacio que faltaba después de la puntuación", P3: "guion suelto unido (pronombre o palabra compuesta)", P4: "puntuación duplicada por error de tipeo", P5: "error evidente de tipeo en una palabra (letra cambiada, que falta o sobra; palabras pegadas)", R1: "la preposición y las conjunciones á, é, ó, ú pasan a a, e, o, u (norma actual de la RAE)", R2: "fué, fuí, dió, vió, ví, dí, tí, pié, piés pasan a fue, fui, dio, vio, vi, di, ti, pie, pies", R3: "la primera palabra del capítulo, impresa en mayúsculas, pasa a letra normal" }
+    en: { P1: "space before punctuation removed", P2: "missing space after punctuation added", P3: "loose hyphen joined (pronoun or compound word)", P4: "punctuation doubled by a typing error", P5: "obvious typing error in one word (letter swapped, missing or extra; words run together)", P6: "obvious proofreading error in punctuation, an accent, one letter or word spacing", P7: "obvious proofreading error in one word (repeated, extra, missing or wrong)", R1: "the preposition and conjunctions á, é, ó, ú become a, e, o, u (current RAE rule)", R2: "fué, fuí, dió, vió, ví, dí, tí, pié, piés become fue, fui, dio, vio, vi, di, ti, pie, pies", R3: "the first word of the chapter, printed in capitals, goes to normal case" },
+    es: { P1: "se quitó el espacio antes de la puntuación", P2: "se añadió el espacio que faltaba después de la puntuación", P3: "guion suelto unido (pronombre o palabra compuesta)", P4: "puntuación duplicada por error de tipeo", P5: "error evidente de tipeo en una palabra (letra cambiada, que falta o sobra; palabras pegadas)", P6: "error evidente de revisión en la puntuación, el acento, una letra o la separación de las palabras", P7: "error evidente de revisión en una palabra (repetida, sobrante, omitida o cambiada por error)", R1: "la preposición y las conjunciones á, é, ó, ú pasan a a, e, o, u (norma actual de la RAE)", R2: "fué, fuí, dió, vió, ví, dí, tí, pié, piés pasan a fue, fui, dio, vio, vi, di, ti, pie, pies", R3: "la primera palabra del capítulo, impresa en mayúsculas, pasa a letra normal" }
   };
   var $ = function (id) { return document.getElementById(id); };
   var dados = {}, nomes = {}, atual = null, visiveis = [], mostrados = 0;
 
+  var vDados = window.cronicasDados || function () { return ""; };
   function pegar(url) { return fetch(url, { cache: "default" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); }
   function semAcento(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
   function regraTexto(k, d) { return (REGRAS[UI] && REGRAS[UI][k]) || (d.regras[k] && d.regras[k].descricao) || k; }
@@ -27,7 +28,7 @@
   function abrir(sigla) {
     atual = sigla; $("versao").value = sigla;
     if (location.hash !== "#" + sigla) history.replaceState(null, "", "#" + sigla);
-    var p = dados[sigla] ? Promise.resolve(dados[sigla]) : pegar(BASE + "biblia/alteracoes/" + sigla + ".json").then(function (d) { dados[sigla] = d; return d; });
+    var p = dados[sigla] ? Promise.resolve(dados[sigla]) : pegar(BASE + "biblia/alteracoes/" + sigla + ".json" + vDados(sigla)).then(function (d) { dados[sigla] = d; return d; });
     return p.then(function (d) {
       var regra = $("regra"), livro = $("livro");
       regra.textContent = ""; livro.textContent = "";
@@ -78,7 +79,7 @@
     $("busca").addEventListener("input", filtrar);
     $("mais").addEventListener("click", mais);
     window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (VERSOES[h] && h !== atual) abrir(h); });
-    pegar(BASE + "biblia/" + UI + "/indice.json").then(function (d) { nomes = d; }).catch(function () {}).then(function () {
+    pegar(BASE + "biblia/" + UI + "/indice.json" + vDados(UI)).then(function (d) { nomes = d; }).catch(function () {}).then(function () {
       var h = location.hash.slice(1); abrir(VERSOES[h] ? h : PADRAO[UI]);
     });
   });
