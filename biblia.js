@@ -17,13 +17,13 @@
   var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
 
   var EXTRA = {
-    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "Ortografia atualizada pelo Crônicas da Antiguidade Sagrada (acentuação e erros de digitação). Nenhuma palavra foi trocada, tirada ou acrescentada.", nota_pt: "Corrigimos a ortografia e erros evidentes de revisão. Isso significa palavras repetidas, faltando ou trocadas. Cada correção está na {lista}.", lista_pt: "lista de alterações", lista: "Lista de alterações" },
-    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "Spelling updated by Chronicles of Sacred Antiquity (accents and typing errors). No word was changed, removed or added.", nota_pt: "We corrected the spelling and obvious proofreading errors. This means repeated, missing or wrong words. Every correction is in the {lista}.", lista_pt: "list of changes", lista: "List of changes" },
-    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Ortografía actualizada por Crónicas de la Antigüedad Sagrada (acentuación y errores de tipeo). Ninguna palabra fue cambiada, quitada ni añadida.", nota_pt: "Corregimos la ortografía y errores evidentes de revisión. Esto significa palabras repetidas, omitidas o cambiadas por error. Cada corrección está en la {lista}.", lista_pt: "lista de cambios", lista: "Lista de cambios" }
+    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "Corrigimos a ortografia e erros evidentes de revisão. Isso significa palavras repetidas, faltando ou trocadas. Cada correção está na {lista}.", lista: "lista de alterações" },
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "We corrected the spelling and obvious proofreading errors. This means repeated, missing or wrong words. Every correction is in the {lista}.", lista: "list of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Corregimos la ortografía y errores evidentes de revisión. Esto significa palabras repetidas, omitidas o cambiadas por error. Cada corrección está en la {lista}.", lista: "lista de cambios" }
   };
   Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
   // NOTA DE ORTOGRAFIA (ligada em 08/12/2026, revisão v1): aparece junto do crédito de cada versão que teve alteração
-  // (BLIVRE, com a frase própria desde 16/12/2026, DM-09, e RV1909; a KJV não teve) e leva à lista na página biblia-alteracoes.html do mesmo idioma.
+  // (BLIVRE e RV1909, com a mesma frase aprovada pelo Paulo em 16/12/2026, DM-09; a KJV não teve) e leva à lista na página biblia-alteracoes.html do mesmo idioma.
   var NOTA_ORTOGRAFIA = { ligada: true, lista: "biblia-alteracoes.html", sem_alteracao: ["KJV"] };
   var sel = {};   // versículos selecionados pelo clique: { 16: true, 17: true }
   var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
@@ -229,8 +229,8 @@
       p.appendChild(b); p.appendChild(document.createTextNode(indices[l].credito));
       if (NOTA_ORTOGRAFIA.ligada && indices[l].ortografia && NOTA_ORTOGRAFIA.sem_alteracao.indexOf(indices[l].versao) < 0) {
         var n = document.createElement("span"); n.className = "nota-ortografia";
-        var pt = indices[l].versao === "BLIVRE", frase = pt ? TXT[UI].nota_pt.split("{lista}") : [TXT[UI].nota + " ", "."];
-        var a = document.createElement("a"); a.href = NOTA_ORTOGRAFIA.lista + "#" + indices[l].versao; a.textContent = pt ? TXT[UI].lista_pt : TXT[UI].lista;
+        var frase = TXT[UI].nota.split("{lista}");
+        var a = document.createElement("a"); a.href = NOTA_ORTOGRAFIA.lista + "#" + indices[l].versao; a.textContent = TXT[UI].lista;
         n.appendChild(document.createTextNode(" " + frase[0])); n.appendChild(a); n.appendChild(document.createTextNode(frase[1])); p.appendChild(n);
       }
       box.appendChild(p);

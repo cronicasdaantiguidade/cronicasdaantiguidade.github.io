@@ -1,5 +1,5 @@
-/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.1 (16/12/2026, DM-09: regras P6 e P7, dados com versão) · v1.0 (08/12/2026)
-   Dados: biblia/alteracoes/<SIGLA>.json = {versao, total, versiculos, regras:{P1:{n,descricao}}, lista:[[cod,cap,vers,antes,depois,regra]]}
+/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.2 (16/12/2026, DM-09: explicação embaixo da alteração que pede uma, como Gn 14.20) · v1.1 (16/12/2026, DM-09: regras P6 e P7, dados com versão) · v1.0 (08/12/2026)
+   Dados: biblia/alteracoes/<SIGLA>.json = {versao, total, versiculos, regras:{P1:{n,descricao}}, lista:[[cod,cap,vers,antes,depois,regra,{pt,en,es}?]]}
    Endereço: biblia-alteracoes.html#RV1909 abre já na versão. */
 (function () {
   "use strict";
@@ -62,6 +62,7 @@
       var c2 = document.createElement("td"); c2.className = "troca"; c2.setAttribute("lang", l === "en" ? "en" : l === "es" ? "es" : "pt-BR");
       var s1 = document.createElement("del"); s1.textContent = x[3]; var s2 = document.createElement("ins"); s2.textContent = x[4];
       c2.appendChild(s1); c2.appendChild(document.createTextNode(" → ")); c2.appendChild(s2); tr.appendChild(c2);
+      if (x[6]) { var nt = document.createElement("p"); nt.className = "nota-alt"; nt.setAttribute("lang", RAIZ.lang || UI); nt.textContent = x[6][UI] || x[6].pt; c2.appendChild(nt); }
       var c3 = document.createElement("td"); c3.className = "regra"; c3.textContent = x[5]; c3.title = regraTexto(x[5], d); tr.appendChild(c3);
       corpo.appendChild(tr);
     }
