@@ -17,16 +17,15 @@
   var NOME_BIBLIA = { pt: "Bíblia", en: "Bible", es: "Biblia" };
 
   var EXTRA = {
-    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "Corrigimos a ortografia e erros evidentes de revisão. Isso significa palavras repetidas, faltando ou trocadas. Cada correção está na {lista}.", lista: "lista de alterações" },
-    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "We corrected the spelling and obvious proofreading errors. This means repeated, missing or wrong words. Every correction is in the {lista}.", lista: "list of changes" },
-    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "Corregimos la ortografía y errores evidentes de revisión. Esto significa palabras repetidas, omitidas o cambiadas por error. Cada corrección está en la {lista}.", lista: "lista de cambios" }
+    pt: { sel1: "1 versículo selecionado", seln: "{n} versículos selecionados", whats: "WhatsApp", email: "E-mail", copiar: "Copiar", copiado: "Copiado", compart: "Compartilhar", arte: "Criar arte", arte_curto: "Arte", limpar: "Limpar seleção", acoes: "Ações com os versículos selecionados", nota: "O texto é o da edição original, palavra por palavra. Só ajustamos espaços e as maiúsculas decorativas do começo dos capítulos. Cada ajuste está na {lista}.", lista: "lista de alterações" },
+    en: { sel1: "1 verse selected", seln: "{n} verses selected", whats: "WhatsApp", email: "Email", copiar: "Copy", copiado: "Copied", compart: "Share", arte: "Create art", arte_curto: "Art", limpar: "Clear selection", acoes: "Actions for the selected verses", nota: "The text is that of the original edition, word for word. We only adjusted spaces and the decorative capitals at the start of chapters. Every adjustment is in the {lista}.", lista: "list of changes" },
+    es: { sel1: "1 versículo seleccionado", seln: "{n} versículos seleccionados", whats: "WhatsApp", email: "Correo", copiar: "Copiar", copiado: "Copiado", compart: "Compartir", arte: "Crear arte", arte_curto: "Arte", limpar: "Limpiar selección", acoes: "Acciones con los versículos seleccionados", nota: "El texto es el de la edición original, palabra por palabra. Solo ajustamos espacios y las mayúsculas decorativas del comienzo de los capítulos. Cada ajuste está en la {lista}.", lista: "lista de cambios" }
   };
   Object.keys(EXTRA).forEach(function (l) { for (var k in EXTRA[l]) TXT[l][k] = EXTRA[l][k]; });
-  // NOTA DE ORTOGRAFIA (ligada em 08/12/2026, revisão v1): aparece junto do crédito de cada versão que teve alteração
-  // (BLIVRE e RV1909, com a mesma frase aprovada pelo Paulo em 16/12/2026, DM-09; a KJV não teve) e leva à lista na página biblia-alteracoes.html do mesmo idioma.
+  // NOTA DO TEXTO (21/12/2026, "A Bíblia é imutável"): junto do crédito de cada versão que teve ajuste de espaço ou de maiúscula,
+  // com a lista em biblia-alteracoes.html do mesmo idioma. A KJV não teve ajuste.
   var NOTA_ORTOGRAFIA = { ligada: true, lista: "biblia-alteracoes.html", sem_alteracao: ["KJV"] };
   var sel = {};   // versículos selecionados pelo clique: { 16: true, 17: true }
-  var CAPITULAR = /^(JEHOVÁ|DIOS|SEÑOR|JESÚS|CRISTO|YO|EL|LA)$/; // não mexer nestas palavras
   var NOME_SITE = { pt: "Crônicas da Antiguidade Sagrada", en: "Chronicles of Sacred Antiquity", es: "Crónicas de la Antigüedad Sagrada" };  // RP-088: o nome na língua da página
   function arq(n) { return BASE + (window.cronicasArq ? window.cronicasArq(n) : n); }  // RP-089: com a versão do conteúdo
   var indices = {}, livros = {}, estado = { l: UI, l2: null, cod: "GEN", c: 1, v: null };
@@ -54,7 +53,7 @@
   function indice(l) { return indices[l] ? Promise.resolve(indices[l]) : pegar(BASE + "biblia/" + l + "/indice.json" + vDados(l)).then(function (d) { indices[l] = d; return d; }); }
   function livro(l, cod, c) {     // um capítulo; devolve no formato do livro ({capitulos:[...]}) para o resto do leitor
     var k = l + "/" + cod + "/" + c;
-    return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json" + vDados(l)).then(function (d) { livros[k] = { cod: d.cod, capitulos: [{ c: d.c, v: d.v }] }; return livros[k]; });
+    return livros[k] ? Promise.resolve(livros[k]) : pegar(BASE + "biblia/" + k + ".json" + vDados(l)).then(function (d) { livros[k] = { cod: d.cod, capitulos: [{ c: d.c, t: d.t, v: d.v }] }; return livros[k]; });
   }
   function capValido(l, cod, c) { var inf = infoLivro(l, cod); c = parseInt(c, 10) || 1; return inf ? Math.min(Math.max(1, c), inf.b.caps) : c; }
   function semAcento(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -133,16 +132,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-rot]"), function (e) { e.textContent = t[e.getAttribute("data-rot")]; });
     $("ref").placeholder = t.ph;
   }
-  function textoVerso(l, n, t) {
-    if (l === "es" && n === 1) { // capitular da edição de 1909: "EN el principio" → "En el principio"
-      var m = t.match(/^((?:[A-ZÁÉÍÓÚÑ]\s)?)([A-ZÁÉÍÓÚÑ]{2,})(\s+[a-záéíóúñ])/);
-      if (m && !CAPITULAR.test(m[2])) {
-        var pal = m[1] ? m[2].toLowerCase() : m[2].charAt(0) + m[2].slice(1).toLowerCase();
-        t = m[1] + pal + t.slice(m[1].length + m[2].length);
-      }
-    }
-    return t;
-  }
+  function textoVerso(l, n, t) { return t; }  // 21/12/2026: a Bíblia é imutável; a tela mostra o arquivo, letra por letra
   function capDe(d, c) { for (var i = 0; i < d.capitulos.length; i++) if (d.capitulos[i].c === c) return d.capitulos[i]; return null; }
   function versoEl(l, par) {
     var s = document.createElement("span"); s.className = "verso"; s.id = (l === estado.l ? "v" : "v2-") + par[0]; s.setAttribute("lang", l);
@@ -150,6 +140,9 @@
     // 10/12/2026 (F1.7): espaço que não quebra entre o número e a 1ª palavra: o número nunca fica sozinho no fim da linha
     s.appendChild(n); s.appendChild(document.createTextNode("\u00a0" + textoVerso(l, par[0], par[1]) + " "));
     return s;
+  }
+  function tituloSalmo(l, t) {   // 21/12/2026: o título do salmo é do texto original (em espanhol ele já vem no versículo 1)
+    var p = document.createElement("p"); p.className = "titulo-salmo"; p.setAttribute("lang", l); p.textContent = t || ""; return p;
   }
   function desenhar() {
     var l = estado.l, l2 = estado.l2, cod = estado.cod, c = estado.c, alvo = $("texto");
@@ -165,6 +158,7 @@
       alvo.textContent = "";
       alvo.className = "texto" + (l2 ? " duplo" : "");
       if (!l2) {
+        if (cap.t) alvo.appendChild(tituloSalmo(l, cap.t));
         var p = document.createElement("p"); p.setAttribute("lang", l);
         cap.v.forEach(function (par) { p.appendChild(versoEl(l, par)); });
         alvo.appendChild(p);
@@ -174,6 +168,10 @@
         var h = document.createElement("div"); h.className = "linha cab-duplo";
         [l, l2].forEach(function (x) { var e = document.createElement("div"); e.className = "eyebrow"; e.textContent = ROTULO[x]; h.appendChild(e); });
         alvo.appendChild(h);
+        if (cap.t || (cap2 && cap2.t)) {
+          var lt = document.createElement("div"); lt.className = "linha";
+          lt.appendChild(tituloSalmo(l, cap.t)); lt.appendChild(tituloSalmo(l2, cap2 && cap2.t)); alvo.appendChild(lt);
+        }
         cap.v.forEach(function (par) {
           var linha = document.createElement("div"); linha.className = "linha";
           var a = document.createElement("div"); a.appendChild(versoEl(l, par));
@@ -227,7 +225,7 @@
       if (!indices[l]) return;
       var p = document.createElement("p"); var b = document.createElement("b"); b.textContent = indices[l].nome + " (" + indices[l].versao + ") · " + indices[l].licenca + ". ";
       p.appendChild(b); p.appendChild(document.createTextNode(indices[l].credito));
-      if (NOTA_ORTOGRAFIA.ligada && indices[l].ortografia && NOTA_ORTOGRAFIA.sem_alteracao.indexOf(indices[l].versao) < 0) {
+      if (NOTA_ORTOGRAFIA.ligada && indices[l].ajustes && NOTA_ORTOGRAFIA.sem_alteracao.indexOf(indices[l].versao) < 0) {
         var n = document.createElement("span"); n.className = "nota-ortografia";
         var frase = TXT[UI].nota.split("{lista}");
         var a = document.createElement("a"); a.href = NOTA_ORTOGRAFIA.lista + "#" + indices[l].versao; a.textContent = TXT[UI].lista;

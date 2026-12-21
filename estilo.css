@@ -487,3 +487,5 @@ a.btn:hover,.doc a.btn:hover,main p a.btn:hover,main li a.btn:hover,button.btn:h
 @media (max-width:379px){.marca{font-size:1.1rem}header.top{column-gap:8px}.estreia .ref{font-size:1rem}}
 @media (min-width:761px) and (max-width:1023px){.pilares .eyebrow{font-size:.68rem;letter-spacing:.03em}}
 @media (max-height:700px) and (min-width:761px){.ep.short .capa .tipo{font-size:.58rem;letter-spacing:0;left:3px;padding:3px 4px}}
+/* 21/12/2026: título do salmo (texto original), antes do versículo 1 */
+.texto .titulo-salmo{font-style:italic;color:var(--ink2);margin:0 0 .6em}

@@ -3,8 +3,8 @@
    15/12/2026 (RP-089): CACHE e ARQUIVOS são escritos pelo construir_site.py; a versão (?v=) vem do conteúdo de cada arquivo.
    Página e arquivo sem versão são sempre conferidos com a rede (nunca a cópia de 10 min do navegador).
    Áudio (.mp3) e pedidos com Range não são guardados (pesados; o tocador pede pedaços). */
-var CACHE = "cronicas-0c91b0c2a3";
-var ARQUIVOS = ["estilo.css?v=d5195ceca6", "tema.js?v=50f304cbbe", "biblia.js?v=7305e7efda", "audio.js?v=e055c766e9", "app.js?v=062a1b7246", "marcas.js?v=ad724dfd0c"];
+var CACHE = "cronicas-a2fc453196";
+var ARQUIVOS = ["estilo.css?v=351b99e3f4", "tema.js?v=50f304cbbe", "biblia.js?v=bf2a656742", "audio.js?v=e055c766e9", "app.js?v=062a1b7246", "marcas.js?v=ad724dfd0c"];
 var FIXO = /\/fontes\/|\.(woff2|webp|png|jpg|jpeg|svg|ico)$/i; // v3 · 11/12/2026: menu com ícone e nome (F1.4 A) e barra dos versículos em uma linha (F1.10 B)
 var BASICO = ["./", "en/", "es/", "biblia.html", "agenda.html",
   "fontes/sourcesans3.woff2", "fontes/imfell.woff2", "fontes/imfell-sc.woff2", "favicon.svg", "icone-192.png"].concat(ARQUIVOS);
