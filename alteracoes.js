@@ -1,4 +1,4 @@
-/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.3 (21/12/2026: a Bíblia é imutável; a lista só tem espaço, maiúscula de começo de capítulo e errata aprovada) · v1.2 (16/12/2026, DM-09: explicação embaixo da alteração que pede uma, como Gn 14.20) · v1.1 (16/12/2026, DM-09: regras P6 e P7, dados com versão) · v1.0 (08/12/2026)
+/* Lista de alterações de ortografia das Bíblias · Crônicas da Antiguidade Sagrada · v1.4 (21/12/2026: a ortografia aprovada volta, por tipo; nenhuma palavra muda) · v1.3 (21/12/2026) · v1.2 (16/12/2026, DM-09: explicação embaixo da alteração que pede uma, como Gn 14.20) · v1.1 (16/12/2026, DM-09: regras P6 e P7, dados com versão) · v1.0 (08/12/2026)
    Dados: biblia/alteracoes/<SIGLA>.json = {versao, total, versiculos, regras:{P1:{n,descricao}}, lista:[[cod,cap,vers,antes,depois,regra,{pt,en,es}?]]}
    Endereço: biblia-alteracoes.html#RV1909 abre já na versão. */
 (function () {
@@ -14,8 +14,8 @@
     es: { todos: "Todos los libros", todas: "Todas las reglas", n: "{n} de {t} cambios", nada: "Ningún cambio con ese filtro.", sem: "Sin cambios: el texto es el de la edición original.", mais: "Mostrar más", erro: "No pude abrir la lista ahora. Revise la conexión e intente de nuevo.", vers: "{v} versículos cambiados, {t} cambios" }
   };
   var REGRAS = {
-    en: { E1: "space between words and marks adjusted", C1: "decorative capitals at the start of the chapter set in normal case", O1: "obvious spelling error, approved one by one" },
-    es: { E1: "espacio entre palabras y signos ajustado", C1: "mayúsculas decorativas del comienzo del capítulo en letra normal", O1: "error evidente de ortografía, aprobado uno por uno" }
+    en: { E1: "space between words and marks adjusted", C1: "decorative capitals at the start of the chapter set in normal case", O1: "typing error, accent or split word", O2: "punctuation corrected", O3: "today's spelling: the same word without the old accent" },
+    es: { E1: "espacio entre palabras y signos ajustado", C1: "mayúsculas decorativas del comienzo del capítulo en letra normal", O1: "error tipográfico, acento o palabra partida", O2: "puntuación corregida", O3: "grafía de hoy: la misma palabra, sin el acento antiguo" }
   };
   var $ = function (id) { return document.getElementById(id); };
   var dados = {}, nomes = {}, atual = null, visiveis = [], mostrados = 0;
